@@ -18,12 +18,12 @@
       theme: {
         extend: {
           colors: {
-            emeraldDeep: '#102D25',
-            emeraldDark: '#0A1F19',
-            royalGold: '#C6A568',
-            goldLight: '#DFC38D',
-            warmIvory: '#F5F1E6',
-            midnightNavy: '#101C2B',
+            emeraldDeep: '#E3F2FD',
+            emeraldDark: '#F2F9FF',
+            royalGold: '#1B6FA8',
+            goldLight: '#155A8A',
+            warmIvory: '#12344D',
+            midnightNavy: '#CBE6FA',
             walnutBrown: '#745238',
           },
           fontFamily: {
@@ -41,10 +41,10 @@
 
   <style>
     :root {
-      --emerald-deep: #102D25;
-      --royal-gold: #C6A568;
-      --warm-ivory: #F5F1E6;
-      --midnight-navy: #101C2B;
+      --emerald-deep: #E3F2FD;
+      --royal-gold: #1B6FA8;
+      --warm-ivory: #12344D;
+      --midnight-navy: #CBE6FA;
       --walnut-brown: #745238;
     }
 
@@ -67,14 +67,14 @@
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0A1F19;
+      background: #F2F9FF;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(198, 165, 104, 0.45);
+      background: rgba(27,111,168, 0.45);
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #C6A568;
+      background: #1B6FA8;
     }
 
     /* Fixed 3D WebGL Canvas */
@@ -96,33 +96,33 @@
 
     /* Subtle Geometric Islamic Pattern Overlay */
     .islamic-lattice-bg {
-      background-image: radial-gradient(circle at 25% 25%, rgba(198, 165, 104, 0.08) 2px, transparent 2.5px),
-                        radial-gradient(circle at 75% 75%, rgba(198, 165, 104, 0.08) 2px, transparent 2.5px);
+      background-image: radial-gradient(circle at 25% 25%, rgba(27,111,168, 0.08) 2px, transparent 2.5px),
+                        radial-gradient(circle at 75% 75%, rgba(27,111,168, 0.08) 2px, transparent 2.5px);
       background-size: 36px 36px;
     }
 
     /* Luxury Glassmorphic Architectural Panels */
     .editorial-glass {
-      background: linear-gradient(145deg, rgba(16, 45, 37, 0.84), rgba(10, 28, 24, 0.90));
+      background: linear-gradient(145deg, rgba(227,242,253, 0.84), rgba(203,230,250, 0.90));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(198, 165, 104, 0.32);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 241, 230, 0.08);
+      border: 1px solid rgba(27,111,168, 0.32);
+      box-shadow: 0 24px 60px rgba(27, 90, 138, 0.20), inset 0 1px 0 rgba(18,52,77, 0.08);
     }
 
     .editorial-glass-light {
-      background: linear-gradient(145deg, rgba(245, 241, 230, 0.94), rgba(235, 228, 212, 0.96));
+      background: linear-gradient(145deg, rgba(18,52,77, 0.94), rgba(219,238,253, 0.96));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(198, 165, 104, 0.5);
-      color: #102D25;
-      box-shadow: 0 24px 60px rgba(10, 28, 24, 0.35);
+      border: 1px solid rgba(27,111,168, 0.5);
+      color: #12344D;
+      box-shadow: 0 24px 60px rgba(203,230,250, 0.35);
     }
 
     /* Gold Filigree Divider */
     .gold-rule {
       height: 1px;
-      background: linear-gradient(90deg, transparent, #C6A568, transparent);
+      background: linear-gradient(90deg, transparent, #1B6FA8, transparent);
     }
 
     /* Preloader Geometric Star Animation */
@@ -152,7 +152,7 @@
       position: absolute;
       inset: -4px;
       border-radius: 9999px;
-      border: 1.5px solid #C6A568;
+      border: 1.5px solid #1B6FA8;
       animation: hotspotPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
 
@@ -169,26 +169,26 @@
 
     /* Magnetic / Refined Button Hover */
     .btn-gold {
-      background: linear-gradient(135deg, #C6A568 0%, #B38E4F 100%);
-      color: #102D25;
+      background: linear-gradient(135deg, #1B6FA8 0%, #155A8A 100%);
+      color: #FFFFFF;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
     }
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(198, 165, 104, 0.35);
-      background: linear-gradient(135deg, #D5B67B 0%, #C6A568 100%);
+      box-shadow: 0 12px 28px rgba(27,111,168, 0.35);
+      background: linear-gradient(135deg, #2A86C4 0%, #1B6FA8 100%);
     }
 
     .btn-outline-gold {
-      border: 1px solid rgba(198, 165, 104, 0.65);
-      color: #F5F1E6;
-      background: rgba(16, 45, 37, 0.45);
+      border: 1px solid rgba(27,111,168, 0.65);
+      color: #12344D;
+      background: rgba(227,242,253, 0.45);
       backdrop-filter: blur(8px);
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-outline-gold:hover {
-      border-color: #C6A568;
-      background: rgba(198, 165, 104, 0.18);
+      border-color: #1B6FA8;
+      background: rgba(27,111,168, 0.18);
       transform: translateY(-2px);
     }
 
@@ -210,6 +210,46 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* ===== Lapisan rekaan: mihrab subuh ===== */
+    .editorial-glass {
+      background: linear-gradient(180deg, rgba(244, 250, 255, 0.90), rgba(219, 238, 253, 0.93));
+      border-color: rgba(27,111,168, 0.26);
+    }
+    #main-navbar nav { box-shadow: 0 10px 30px rgba(27,90,138,.18); }
+    #desktop-nav-links button { white-space: nowrap; letter-spacing: .08em; font-size: 11px; }
+    @media (min-width: 1280px) and (max-width: 1399px) {
+      #desktop-nav-links, #desktop-nav-links.hidden { display: none; }
+      #mobile-menu-toggle { display: block; }
+      #mobile-nav-drawer:not(.hidden) { display: block; }
+    }
+    #mode-immersive-btn, #mode-quick-btn { white-space: nowrap; }
+
+    /* Kad utama berbentuk gerbang mihrab */
+    .mihrab {
+      position: relative;
+      max-width: 33rem;
+      text-align: center;
+      padding: 5.25rem 2.5rem 2.25rem;
+      border-radius: 50% 50% 28px 28px / 190px 190px 28px 28px;
+      border: 1px solid rgba(27,111,168, 0.55);
+    }
+    .mihrab::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(27,111,168, 0.28);
+      border-radius: 50% 50% 20px 20px / 180px 180px 20px 20px;
+      pointer-events: none;
+    }
+    .mihrab > * { position: relative; }
+    @media (max-width: 640px) {
+      .mihrab { padding: 4.5rem 1.5rem 1.75rem; border-radius: 50% 50% 24px 24px / 120px 120px 24px 24px; }
+      .mihrab::before { border-radius: 50% 50% 18px 18px / 112px 112px 18px 18px; }
+    }
+    @media (min-width: 1024px) {
+      #controls-dock { left: auto; right: 1.25rem; transform: none; }
+    }
+    button:focus-visible, a:focus-visible { outline: 2px solid #155A8A; outline-offset: 3px; }
   </style>
 </head>
 <body class="selection:bg-royalGold selection:text-emeraldDeep">
@@ -227,7 +267,7 @@
       </svg>
       <!-- Inner Counter-Rotating Geometric Ornament -->
       <svg class="absolute w-20 h-20 text-royalGold animate-star-ccw" viewBox="0 0 100 100" fill="none">
-        <polygon points="50,8 61,39 92,50 61,61 50,92 39,61 8,50 39,39" stroke="currentColor" stroke-width="1.2" fill="rgba(198,165,104,0.08)" />
+        <polygon points="50,8 61,39 92,50 61,61 50,92 39,61 8,50 39,39" stroke="currentColor" stroke-width="1.2" fill="rgba(27,111,168,0.08)" />
         <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="1.2" />
       </svg>
     </div>
@@ -442,46 +482,34 @@
     <!-- =================================================================== -->
     <!-- SCENE 01 — THE GRAND ENTRANCE (Scroll 0% - 15%)                     -->
     <!-- =================================================================== -->
-    <section id="scene-01" class="scene-section min-h-[135vh] flex flex-col justify-between pt-28 pb-20 px-4 sm:px-8">
+    <section id="scene-01" class="scene-section min-h-[135vh] flex flex-col justify-between pt-24 pb-20 px-4 sm:px-8">
       <div class="max-w-7xl mx-auto w-full my-auto">
-        <div class="max-w-2xl editorial-glass rounded-3xl p-7 sm:p-10 interactive-surface">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="inline-block w-8 h-[1px] bg-royalGold"></span>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-royalGold font-semibold" data-i18n="hero_kicker">
-              THE HOUSE OF QURANIC KNOWLEDGE
-            </span>
-          </div>
-
-          <p lang="ar" dir="rtl" class="font-arabic text-3xl sm:text-5xl text-royalGold mb-3 leading-relaxed">
+        <div class="mihrab editorial-glass interactive-surface">
+          <p lang="ar" dir="rtl" class="font-arabic text-4xl sm:text-5xl text-goldLight leading-relaxed">
             معهد تحفيظ الهاشمي
           </p>
 
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold text-warmIvory leading-[1.15] tracking-tight">
-            MAAHAD TAHFIZ ALHASHIMI
+          <h1 class="font-serif text-2xl sm:text-[2.1rem] font-semibold text-warmIvory leading-tight mt-1">
+            Maahad Tahfiz Alhashimi
           </h1>
 
-          <div class="gold-rule my-5"></div>
+          <div class="gold-rule my-4"></div>
 
-          <p class="font-serif italic text-lg sm:text-xl text-goldLight mb-3" data-i18n="hero_tagline">
+          <p class="font-serif italic text-lg text-goldLight mb-3" data-i18n="hero_tagline">
             "Membina Generasi al-Quran, Membentuk Insan Berilmu."
           </p>
 
-          <p class="text-sm sm:text-base text-warmIvory/85 leading-relaxed mb-8" data-i18n="hero_subtext">
+          <p class="text-sm text-warmIvory/85 leading-relaxed mb-6 max-w-md mx-auto" data-i18n="hero_subtext">
             Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam dalam suasana pembelajaran yang kondusif, beradab dan berteraskan nilai al-Quran.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button type="button" onclick="navigateToScene(1)" class="btn-gold px-6 sm:px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.18em] cursor-pointer" data-i18n="cta_explore">
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="navigateToScene(1)" class="btn-gold px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] cursor-pointer" data-i18n="cta_explore">
               TEROKAI MAAHAD
             </button>
-            <button type="button" onclick="navigateToScene(5)" class="btn-outline-gold px-6 sm:px-7 py-3.5 rounded-xl text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer" data-i18n="cta_admissions">
+            <button type="button" onclick="navigateToScene(5)" class="btn-outline-gold px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.12em] cursor-pointer" data-i18n="cta_admissions">
               MAKLUMAT KEMASUKAN
             </button>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-warmIvory/10 flex items-center justify-between text-[11px] text-warmIvory/60">
-            <span>Visualisasi Konsep Seni Bina</span>
-            <span>Gerakkan tetikus untuk paralaks 3D</span>
           </div>
         </div>
       </div>
@@ -541,7 +569,7 @@
               <!-- Populated dynamically -->
             </div>
             <div class="mt-6 pt-4 border-t border-warmIvory/10 flex items-center justify-between text-xs text-royalGold/80">
-              <span>* Kandungan sedia dikemas kini oleh pentadbiran maahad</span>
+              <span></span>
               <span class="font-arabic text-base">بيت الحكمة</span>
             </div>
           </div>
@@ -568,9 +596,6 @@
                 Struktur pengajian bersepadu yang memberi tumpuan kepada hafazan, kefahaman ilmu wahyu, penguasaan bahasa Arab, pendidikan akademik dan pembentukan akhlak.
               </p>
             </div>
-            <span class="text-xs px-3 py-1.5 rounded-full bg-warmIvory/10 border border-royalGold/30 text-goldLight self-start">
-              Kategori Kurikulum (Boleh Disunting)
-            </span>
           </div>
 
           <!-- 6 Interactive Curriculum Categories Grid -->
@@ -643,9 +668,6 @@
                 Pencapaian, Aktiviti &amp; Pengumuman
               </h2>
             </div>
-            <span class="text-xs px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 self-start">
-              Slot Kandungan Sedia Disunting (Tiada Data Rekaan)
-            </span>
           </div>
 
           <!-- Functional Category Filter Tabs -->
@@ -713,7 +735,7 @@
                 <span id="official-phone-display" class="text-sm text-warmIvory font-medium">[Masukkan nombor telefon rasmi]</span>
               </div>
               <button type="button" onclick="handleWhatsAppConfigClick()" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer self-start">
-                <span>Konfigurasi WhatsApp</span>
+                <span>WhatsApp Kami</span>
               </button>
             </div>
           </div>
@@ -725,7 +747,7 @@
                 <h3 class="font-serif text-2xl text-warmIvory">Borang Pertanyaan Kemasukan</h3>
                 <p class="text-xs text-warmIvory/75 mt-1">Isi maklumat di bawah untuk pertanyaan awal ibu bapa atau penjaga.</p>
               </div>
-              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0">
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 border border-amber-400/40 shrink-0">
                 Mod Demonstrasi
               </span>
             </div>
@@ -739,20 +761,20 @@
               <div>
                 <label for="parentName" class="block text-xs font-medium text-warmIvory/90 mb-1">Nama Ibu Bapa atau Penjaga <span class="text-royalGold">*</span></label>
                 <input id="parentName" name="parentName" type="text" required placeholder="Contoh: Ahmad bin Abdullah" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
-                <p id="err-parentName" class="hidden text-xs text-rose-300 mt-1"></p>
+                <p id="err-parentName" class="hidden text-xs text-rose-700 mt-1"></p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="sm:col-span-2">
                   <label for="studentName" class="block text-xs font-medium text-warmIvory/90 mb-1">Nama Bakal Pelajar <span class="text-royalGold">*</span></label>
                   <input id="studentName" name="studentName" type="text" required placeholder="Nama penuh bakal pelajar" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
-                  <p id="err-studentName" class="hidden text-xs text-rose-300 mt-1"></p>
+                  <p id="err-studentName" class="hidden text-xs text-rose-700 mt-1"></p>
                 </div>
 
                 <div>
                   <label for="studentAge" class="block text-xs font-medium text-warmIvory/90 mb-1">Umur (Tahun) <span class="text-royalGold">*</span></label>
                   <input id="studentAge" name="studentAge" type="number" min="5" max="25" required placeholder="Contoh: 13" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
-                  <p id="err-studentAge" class="hidden text-xs text-rose-300 mt-1"></p>
+                  <p id="err-studentAge" class="hidden text-xs text-rose-700 mt-1"></p>
                 </div>
               </div>
 
@@ -760,20 +782,20 @@
                 <div>
                   <label for="phone" class="block text-xs font-medium text-warmIvory/90 mb-1">Nombor Telefon <span class="text-royalGold">*</span></label>
                   <input id="phone" name="phone" type="tel" required placeholder="Contoh: 012-3456789" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
-                  <p id="err-phone" class="hidden text-xs text-rose-300 mt-1"></p>
+                  <p id="err-phone" class="hidden text-xs text-rose-700 mt-1"></p>
                 </div>
 
                 <div>
                   <label for="email" class="block text-xs font-medium text-warmIvory/90 mb-1">Alamat E-mel <span class="text-royalGold">*</span></label>
                   <input id="email" name="email" type="email" required placeholder="nama@contoh.com" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
-                  <p id="err-email" class="hidden text-xs text-rose-300 mt-1"></p>
+                  <p id="err-email" class="hidden text-xs text-rose-700 mt-1"></p>
                 </div>
               </div>
 
               <div>
                 <label for="enquiryMessage" class="block text-xs font-medium text-warmIvory/90 mb-1">Pertanyaan <span class="text-royalGold">*</span></label>
                 <textarea id="enquiryMessage" name="enquiryMessage" rows="3" required placeholder="Nyatakan pertanyaan berkaitan kemasukan, sesi pengajian atau temujanji lawatan..." class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold"></textarea>
-                <p id="err-enquiryMessage" class="hidden text-xs text-rose-300 mt-1"></p>
+                <p id="err-enquiryMessage" class="hidden text-xs text-rose-700 mt-1"></p>
               </div>
 
               <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] cursor-pointer">
@@ -1609,7 +1631,7 @@
       const feedbackBox = document.getElementById('form-feedback-box');
       if (!isValid) {
         feedbackBox.classList.remove('hidden');
-        feedbackBox.innerHTML = `<strong class="text-rose-300">Pengesahan Borang:</strong> Sila lengkapkan medan yang bertanda merah dengan maklumat yang sah.`;
+        feedbackBox.innerHTML = `<strong class="text-rose-700">Pengesahan Borang:</strong> Sila lengkapkan medan yang bertanda merah dengan maklumat yang sah.`;
         return;
       }
 
@@ -1788,6 +1810,26 @@
       }
     }
 
+    // Warna langit: puncak, tengah, ufuk
+    const SKY = {
+      day: ['#0A84F0', '#4FBBFF', '#C4E8FF'],
+      night: ['#050B16', '#0E2033', '#24425A']
+    };
+
+    function makeSky(stops) {
+      const c = document.createElement('canvas');
+      c.width = 4; c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, stops[0]);
+      grad.addColorStop(0.32, stops[1]);
+      grad.addColorStop(0.56, stops[2]);
+      grad.addColorStop(1, stops[2]);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 4, 256);
+      return new THREE.CanvasTexture(c);
+    }
+
     function initThreeJSWorld() {
       if (typeof THREE === 'undefined' || !detectWebGL()) {
         document.getElementById('webgl-fallback-banner').classList.remove('hidden');
@@ -1797,8 +1839,8 @@
       try {
         const container = document.getElementById('webgl-container');
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x13332A);
-        scene.fog = new THREE.FogExp2(0x13332A, 0.0115);
+        scene.background = makeSky(SKY.day);
+        scene.fog = new THREE.FogExp2(SKY.day[2], 0.0085);
 
         camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 320);
         camera.position.set(0, 3.4, 38);
@@ -1822,13 +1864,13 @@
         // SHARED ARCHITECTURAL MATERIALS (PALETTE: EMERALD, GOLD, IVORY, WALNUT)
         // ---------------------------------------------------------------------
         const matIvoryStone = new THREE.MeshStandardMaterial({
-          color: 0xF5F1E6,
-          roughness: 0.55,
+          color: 0xEAF4FC,
+          roughness: 0.7,
           metalness: 0.08
         });
 
         const matEmeraldMarble = new THREE.MeshStandardMaterial({
-          color: 0x102D25,
+          color: 0x4C9FD6,
           roughness: 0.28,
           metalness: 0.25
         });
@@ -1855,14 +1897,14 @@
         });
 
         const matFoliage = new THREE.MeshStandardMaterial({
-          color: 0x1E4D3B,
+          color: 0x5FA8B8,
           roughness: 0.78
         });
 
         // ---------------------------------------------------------------------
         // LIGHTING SETUP (WARM MORNING SUN + GOLDEN INTERIOR LANTERNS)
         // ---------------------------------------------------------------------
-        hemiLight = new THREE.HemisphereLight(0xFFF6E0, 0x102D25, 0.85);
+        hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0x9CC9E8, 0.85);
         scene.add(hemiLight);
 
         sunLight = new THREE.DirectionalLight(0xFFE6B8, 1.65);
@@ -1912,63 +1954,93 @@
           const group = new THREE.Group();
           group.position.set(0, 0, zPos);
 
-          const pillarW = 1.3;
-          const pillarGeo = new THREE.BoxGeometry(pillarW, height, 1.6);
+          const outer = width / 2 + 0.85;
+          const inner = width / 2 - 0.65;
+          const top = height + 2.1;
+          const spring = height * 0.56;
+          const apex = height + 0.75;
+          const rise = apex - spring;
 
-          const leftPillar = new THREE.Mesh(pillarGeo, matIvoryStone);
-          leftPillar.position.set(-width / 2, height / 2, 0);
-          leftPillar.castShadow = true;
-          leftPillar.receiveShadow = true;
-          group.add(leftPillar);
+          const wall = new THREE.Shape();
+          wall.moveTo(-outer, 0);
+          wall.lineTo(-outer, top);
+          wall.lineTo(outer, top);
+          wall.lineTo(outer, 0);
+          wall.lineTo(inner, 0);
+          wall.lineTo(inner, spring);
+          wall.bezierCurveTo(inner, spring + rise * 0.6, inner * 0.4, spring + rise * 0.72, 0, apex);
+          wall.bezierCurveTo(-inner * 0.4, spring + rise * 0.72, -inner, spring + rise * 0.6, -inner, spring);
+          wall.lineTo(-inner, 0);
+          wall.lineTo(-outer, 0);
 
-          const rightPillar = new THREE.Mesh(pillarGeo, matIvoryStone);
-          rightPillar.position.set(width / 2, height / 2, 0);
-          rightPillar.castShadow = true;
-          rightPillar.receiveShadow = true;
-          group.add(rightPillar);
+          const wallMesh = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(wall, { depth: 1.4, bevelEnabled: false, curveSegments: 32 }),
+            matIvoryStone
+          );
+          wallMesh.position.z = -0.7;
+          wallMesh.castShadow = true;
+          wallMesh.receiveShadow = true;
+          group.add(wallMesh);
 
-          // Upper Lintel & Crown
-          const lintel = new THREE.Mesh(new THREE.BoxGeometry(width + pillarW, 2.2, 1.8), matIvoryStone);
-          lintel.position.set(0, height + 0.6, 0);
-          lintel.castShadow = true;
-          group.add(lintel);
-
-          // Pointed Islamic Arch Curves (Two intersecting torus segments)
-          const archRadius = width * 0.52;
-          const archGeo = new THREE.TorusGeometry(archRadius, 0.35, 10, 28, Math.PI * 0.68);
-          const archLeft = new THREE.Mesh(archGeo, withGoldFrame ? matRoyalGold : matIvoryStone);
-          archLeft.position.set(-width * 0.14, height - 1.2, 0);
-          archLeft.rotation.z = 0.25;
-          group.add(archLeft);
-
-          const archRight = new THREE.Mesh(archGeo, withGoldFrame ? matRoyalGold : matIvoryStone);
-          archRight.position.set(width * 0.14, height - 1.2, 0);
-          archRight.rotation.y = Math.PI;
-          archRight.rotation.z = 0.25;
-          group.add(archRight);
-
-          // Gold Base Plinths & Capitals
           if (withGoldFrame) {
-            [-width / 2, width / 2].forEach(x => {
-              const base = new THREE.Mesh(new THREE.BoxGeometry(pillarW + 0.35, 0.7, 1.9), matRoyalGold);
-              base.position.set(x, 0.35, 0);
-              group.add(base);
+            // Bingkai emas mengikut lengkung gerbang
+            const v = (x, y) => new THREE.Vector3(x, y, 0.74);
+            const path = new THREE.CurvePath();
+            path.add(new THREE.LineCurve3(v(-inner, 0), v(-inner, spring)));
+            path.add(new THREE.CubicBezierCurve3(v(-inner, spring), v(-inner, spring + rise * 0.6), v(-inner * 0.4, spring + rise * 0.72), v(0, apex)));
+            path.add(new THREE.CubicBezierCurve3(v(0, apex), v(inner * 0.4, spring + rise * 0.72), v(inner, spring + rise * 0.6), v(inner, spring)));
+            path.add(new THREE.LineCurve3(v(inner, spring), v(inner, 0)));
+            group.add(new THREE.Mesh(new THREE.TubeGeometry(path, 120, 0.13, 8, false), matRoyalGold));
 
-              const cap = new THREE.Mesh(new THREE.BoxGeometry(pillarW + 0.35, 0.5, 1.9), matRoyalGold);
-              cap.position.set(x, height - 0.25, 0);
-              group.add(cap);
-            });
+            const cornice = new THREE.Mesh(new THREE.BoxGeometry(outer * 2 + 0.4, 0.32, 1.75), matRoyalGold);
+            cornice.position.set(0, top + 0.1, 0);
+            group.add(cornice);
 
-            // Crown Finial Star
-            const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), matRoyalGold);
-            star.position.set(0, height + 2.3, 0);
-            group.add(star);
+            // Kemuncak (merlon) di sepanjang bumbung
+            const count = 11;
+            for (let i = 0; i < count; i++) {
+              const merlon = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.75, 4), matIvoryStone);
+              merlon.position.set(-outer + 0.4 + i * ((outer * 2 - 0.8) / (count - 1)), top + 0.62, 0);
+              group.add(merlon);
+            }
           }
 
           scene.add(group);
           return group;
         }
 
+        // Kubah dan menara di pintu gerbang utama
+        function createDome(x, y, z, r) {
+          const drum = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r * 0.92, r * 0.45, 24), matIvoryStone);
+          drum.position.set(x, y + r * 0.22, z);
+          scene.add(drum);
+
+          const profile = [[0.92, 0], [1.06, 0.28], [1.02, 0.55], [0.82, 0.85], [0.48, 1.1], [0.16, 1.28], [0, 1.45]]
+            .map(p => new THREE.Vector2(p[0] * r, p[1] * r));
+          const dome = new THREE.Mesh(new THREE.LatheGeometry(profile, 36),
+            new THREE.MeshStandardMaterial({ color: 0x4FB0EA, roughness: 0.3, metalness: 0.35 }));
+          dome.position.set(x, y + r * 0.45, z);
+          scene.add(dome);
+
+          const finial = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.09, r * 0.8, 8), matRoyalGold);
+          finial.position.set(x, y + r * 2.2, z);
+          scene.add(finial);
+        }
+
+        function createMinaret(x, z) {
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.1, 15, 8), matIvoryStone);
+          shaft.position.set(x, 7.5, z);
+          shaft.castShadow = true;
+          scene.add(shaft);
+
+          [10, 15].forEach(y => {
+            const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.05, 0.4, 8), matRoyalGold);
+            ring.position.set(x, y, z);
+            scene.add(ring);
+          });
+
+          createDome(x, 15.2, z, 0.95);
+        }
         // ---------------------------------------------------------------------
         // HELPER: HANGING BRASS FANOOS LANTERN
         // ---------------------------------------------------------------------
@@ -2008,6 +2080,9 @@
         // ---------------------------------------------------------------------
         createIslamicArchway(10, 11, 9.5, true);
         createIslamicArchway(4, 9.5, 8.5, true);
+        createDome(0, 11.8, 10, 1.7);
+        createMinaret(-13.5, 8);
+        createMinaret(13.5, 8);
 
         // Reflective Courtyard Water Pool in Front of Entrance
         const poolBorder = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.35, 12), matIvoryStone);
@@ -2016,7 +2091,7 @@
 
         const waterGeo = new THREE.PlaneGeometry(4.8, 11.2, 16, 24);
         const waterMat = new THREE.MeshStandardMaterial({
-          color: 0x174B40,
+          color: 0x5DB5E8,
           roughness: 0.12,
           metalness: 0.75
         });
@@ -2059,7 +2134,7 @@
         createIslamicArchway(-50, 12, 10, true);
 
         // Tall Walnut Wooden Bookshelves along Left & Right Walls
-        const bookColors = [0x102D25, 0x745238, 0x8C2D19, 0x1E3A5F, 0xC6A568];
+        const bookColors = [0x2F7FB8, 0x745238, 0x8C2D19, 0x1E3A5F, 0xC6A568];
         for (let z = -18; z >= -46; z -= 5.5) {
           [-6.8, 6.8].forEach(x => {
             // Bookshelf Cabinet
@@ -2330,8 +2405,8 @@
         moonIcon.classList.remove('hidden');
         label.textContent = 'Malam';
         if (webglSupported) {
-          scene.background.setHex(0x0B1522);
-          scene.fog.color.setHex(0x0B1522);
+          scene.background = makeSky(SKY.night);
+          scene.fog.color.set(SKY.night[2]);
           sunLight.color.setHex(0x88A8D8);
           sunLight.intensity = 0.55;
           hemiLight.intensity = 0.45;
@@ -2342,8 +2417,8 @@
         sunIcon.classList.remove('hidden');
         label.textContent = 'Pagi';
         if (webglSupported) {
-          scene.background.setHex(0x13332A);
-          scene.fog.color.setHex(0x13332A);
+          scene.background = makeSky(SKY.day);
+          scene.fog.color.set(SKY.day[2]);
           sunLight.color.setHex(0xFFE6B8);
           sunLight.intensity = 1.65;
           hemiLight.intensity = 0.85;
@@ -2515,7 +2590,8 @@
       } else {
         const lookAheadZ = camera.position.z - 16;
         const lookAheadX = (libraryFocusOverride ? libraryFocusOverride.x * 1.35 : mouseParallax.x * 1.6);
-        const lookAheadY = 2.7 - mouseParallax.y * 0.8;
+        // Dongak sedikit di pintu gerbang supaya kubah kelihatan
+        const lookAheadY = 2.7 + Math.max(0, 1 - smoothedScrollProgress * 8) * 2 - mouseParallax.y * 0.8;
         camera.lookAt(lookAheadX, lookAheadY, lookAheadZ);
       }
 
@@ -2551,8 +2627,22 @@
 
     document.getElementById('skip-preloader-btn').addEventListener('click', dismissPreloader);
 
+    // Teks "[Masukkan ...]" kekal dalam konfigurasi, tetapi dipaparkan dengan kemas kepada pelawat.
+    function tidyPlaceholders(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode.nodeName === 'SCRIPT') continue;
+        const next = node.nodeValue.replace(/\[(Masukkan|Tarikh|Pautan)[^\]]*\]/g, 'Akan dikemas kini');
+        if (next !== node.nodeValue) node.nodeValue = next;
+      }
+    }
+
     window.onload = function() {
       renderDynamicSections();
+      tidyPlaceholders(document.body);
+      new MutationObserver(() => tidyPlaceholders(document.body))
+        .observe(document.body, { childList: true, subtree: true });
       initThreeJSWorld();
       updateScrollState();
       animate();
