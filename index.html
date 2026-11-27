@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Maahad Tahfiz Alhashimi | معهد تحفيظ الهاشمي — The House of Quranic Knowledge</title>
+  <meta name="description" content="Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam di Maahad Tahfiz Alhashimi." />
+
+  <!-- Google Fonts: Playfair Display (Editorial), Plus Jakarta Sans (Malay/UI), Amiri (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#102D25',
+            emeraldDark: '#0A1F19',
+            royalGold: '#C6A568',
+            goldLight: '#DFC38D',
+            warmIvory: '#F5F1E6',
+            midnightNavy: '#101C2B',
+            walnutBrown: '#745238',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --emerald-deep: #102D25;
+      --royal-gold: #C6A568;
+      --warm-ivory: #F5F1E6;
+      --midnight-navy: #101C2B;
+      --walnut-brown: #745238;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--emerald-deep);
+      color: var(--warm-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A1F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(198, 165, 104, 0.45);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C6A568;
+    }
+
+    /* Fixed 3D WebGL Canvas */
+    #webgl-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    #webgl-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Subtle Geometric Islamic Pattern Overlay */
+    .islamic-lattice-bg {
+      background-image: radial-gradient(circle at 25% 25%, rgba(198, 165, 104, 0.08) 2px, transparent 2.5px),
+                        radial-gradient(circle at 75% 75%, rgba(198, 165, 104, 0.08) 2px, transparent 2.5px);
+      background-size: 36px 36px;
+    }
+
+    /* Luxury Glassmorphic Architectural Panels */
+    .editorial-glass {
+      background: linear-gradient(145deg, rgba(16, 45, 37, 0.84), rgba(10, 28, 24, 0.90));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(198, 165, 104, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 241, 230, 0.08);
+    }
+
+    .editorial-glass-light {
+      background: linear-gradient(145deg, rgba(245, 241, 230, 0.94), rgba(235, 228, 212, 0.96));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(198, 165, 104, 0.5);
+      color: #102D25;
+      box-shadow: 0 24px 60px rgba(10, 28, 24, 0.35);
+    }
+
+    /* Gold Filigree Divider */
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C6A568, transparent);
+    }
+
+    /* Preloader Geometric Star Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-star-cw {
+      animation: spinSlow 24s linear infinite;
+    }
+    .animate-star-ccw {
+      animation: spinReverseSlow 32s linear infinite;
+    }
+
+    /* Hotspot Pulse Ring */
+    @keyframes hotspotPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .hotspot-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid #C6A568;
+      animation: hotspotPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-star-cw, .animate-star-ccw, .hotspot-ring::before {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Magnetic / Refined Button Hover */
+    .btn-gold {
+      background: linear-gradient(135deg, #C6A568 0%, #B38E4F 100%);
+      color: #102D25;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(198, 165, 104, 0.35);
+      background: linear-gradient(135deg, #D5B67B 0%, #C6A568 100%);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(198, 165, 104, 0.65);
+      color: #F5F1E6;
+      background: rgba(16, 45, 37, 0.45);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-outline-gold:hover {
+      border-color: #C6A568;
+      background: rgba(198, 165, 104, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* Scene Sections Layout in Scroll Track */
+    .scene-section {
+      position: relative;
+      z-index: 10;
+      pointer-events: none; /* Let clicks pass to 3D canvas except on interactive cards */
+    }
+    .interactive-surface {
+      pointer-events: auto;
+    }
+
+    /* Hide scrollbar on horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-royalGold selection:text-emeraldDeep">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CINEMATIC PRELOADER (1.8s with Skip Option)                        -->
+  <!-- ===================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-emeraldDeep islamic-lattice-bg transition-opacity duration-700" role="status" aria-live="polite">
+    <div class="relative flex items-center justify-center w-36 h-36 mb-8">
+      <!-- Outer Rotating 8-Point Islamic Star (Rub el Hizb) -->
+      <svg class="w-36 h-36 text-royalGold/40 animate-star-cw" viewBox="0 0 120 120" fill="none">
+        <rect x="25" y="25" width="70" height="70" stroke="currentColor" stroke-width="1" />
+        <rect x="25" y="25" width="70" height="70" stroke="currentColor" stroke-width="1" transform="rotate(45 60 60)" />
+        <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3" />
+      </svg>
+      <!-- Inner Counter-Rotating Geometric Ornament -->
+      <svg class="absolute w-20 h-20 text-royalGold animate-star-ccw" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,8 61,39 92,50 61,61 50,92 39,61 8,50 39,39" stroke="currentColor" stroke-width="1.2" fill="rgba(198,165,104,0.08)" />
+        <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </div>
+
+    <!-- Arabic & Latin Typography -->
+    <p lang="ar" dir="rtl" class="font-arabic text-3xl sm:text-4xl text-royalGold mb-2 tracking-wide">
+      معهد تحفيظ الهاشمي
+    </p>
+    <h1 class="font-serif text-xl sm:text-2xl tracking-[0.22em] text-warmIvory uppercase text-center px-4">
+      MAAHAD TAHFIZ ALHASHIMI
+    </h1>
+    <p class="text-xs uppercase tracking-[0.28em] text-warmIvory/60 mt-2 mb-8">
+      The House of Quranic Knowledge
+    </p>
+
+    <!-- Thin Gold Loading Progress Bar -->
+    <div class="w-56 sm:w-72 h-[2px] bg-warmIvory/15 overflow-hidden rounded-full mb-3">
+      <div id="preloader-bar" class="h-full bg-royalGold transition-all duration-200 ease-out" style="width: 0%;"></div>
+    </div>
+    <div class="flex items-center gap-4 text-xs text-warmIvory/70">
+      <span id="preloader-text">Menyediakan Persekitaran 3D... 0%</span>
+      <button id="skip-preloader-btn" type="button" class="underline decoration-royalGold/60 hover:text-royalGold transition-colors cursor-pointer">
+        Langkau
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PERSISTENT 3D WEBGL CANVAS + PROJECTED 3D HOTSPOTS OVERLAY         -->
+  <!-- ===================================================================== -->
+  <div id="webgl-container" aria-label="Persekitaran Maya 3D Maahad Tahfiz Alhashimi"></div>
+
+  <!-- Graceful 2D Architectural Fallback Banner (Only shown if WebGL fails) -->
+  <div id="webgl-fallback-banner" class="hidden fixed inset-0 z-0 bg-gradient-to-b from-emeraldDeep via-emeraldDark to-midnightNavy islamic-lattice-bg pointer-events-none">
+    <div class="absolute top-24 right-6 bg-emeraldDark/90 border border-royalGold/40 text-warmIvory/80 text-xs px-3 py-1.5 rounded-full">
+      Mod Paparan 2D (WebGL tidak disokong pada peranti ini)
+    </div>
+  </div>
+
+  <!-- Floating 3D Projected Hotspots Layer -->
+  <div id="hotspots-layer" class="fixed inset-0 z-10 pointer-events-none overflow-hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MINIMALIST FLOATING NAVIGATION HEADER                              -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+    <!-- Top Scroll Progress Indicator -->
+    <div class="w-full h-[2px] bg-warmIvory/10">
+      <div id="top-scroll-progress" class="h-full bg-royalGold transition-all duration-100" style="width: 0%;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+      <nav class="editorial-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3" aria-label="Navigasi Utama">
+        <!-- Brand / Logo Placeholder -->
+        <a href="#scene-01" class="flex items-center gap-3 group shrink-0" onclick="navigateToScene(0); return false;">
+          <div class="w-10 h-10 rounded-xl border border-royalGold/60 bg-emeraldDark/80 flex items-center justify-center relative overflow-hidden group-hover:border-royalGold transition-colors" title="[Masukkan logo rasmi]">
+            <svg class="w-6 h-6 text-royalGold" viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 25,15 37,20 25,25 20,37 15,25 3,20 15,15" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="20" cy="20" r="4" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-sm sm:text-base font-semibold tracking-wider text-warmIvory">
+              ALHASHIMI
+            </span>
+            <span lang="ar" dir="rtl" class="block font-arabic text-xs text-royalGold">
+              معهد تحفيظ الهاشمي
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul id="desktop-nav-links" class="hidden xl:flex items-center gap-5 text-xs font-medium tracking-[0.14em] uppercase">
+          <li><button type="button" data-scene="0" class="nav-link text-royalGold hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_home">UTAMA</button></li>
+          <li><button type="button" data-scene="1" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_about">TENTANG KAMI</button></li>
+          <li><button type="button" data-scene="2" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_studies">PENGAJIAN</button></li>
+          <li><button type="button" data-scene="3" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_campus">KEHIDUPAN MAAHAD</button></li>
+          <li><button type="button" data-scene="4" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_news">BERITA</button></li>
+          <li><button type="button" data-scene="5" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_admissions">KEMASUKAN</button></li>
+          <li><button type="button" data-scene="5" data-focus="contact" class="nav-link text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer" data-i18n="nav_contact">HUBUNGI KAMI</button></li>
+        </ul>
+
+        <!-- Right Utility Controls: Mode Switcher (Immersive vs Quick Access), Language Switcher, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Mode Toggle Pill -->
+          <div class="flex items-center bg-emeraldDark/90 border border-royalGold/35 rounded-xl p-1 text-[11px] font-medium" role="group" aria-label="Mod Navigasi">
+            <button id="mode-immersive-btn" type="button" class="px-2.5 py-1 rounded-lg bg-royalGold text-emeraldDeep font-semibold transition-all cursor-pointer">
+              <span class="hidden sm:inline" data-i18n="mode_immersive">Jelajah 3D</span>
+              <span class="sm:hidden">3D</span>
+            </button>
+            <button id="mode-quick-btn" type="button" class="px-2.5 py-1 rounded-lg text-warmIvory/80 hover:text-warmIvory transition-all cursor-pointer">
+              <span class="hidden sm:inline" data-i18n="mode_quick">Akses Pantas</span>
+              <span class="sm:hidden">Pantas</span>
+            </button>
+          </div>
+
+          <!-- Language Switcher (BM / EN / AR) -->
+          <div class="flex items-center bg-emeraldDark/90 border border-royalGold/30 rounded-xl p-1 text-[11px] font-semibold" role="group" aria-label="Pilihan Bahasa">
+            <button type="button" onclick="setLanguage('ms')" class="lang-btn px-2 py-1 rounded-lg bg-royalGold/25 text-royalGold cursor-pointer" data-lang="ms">BM</button>
+            <button type="button" onclick="setLanguage('en')" class="lang-btn px-2 py-1 rounded-lg text-warmIvory/70 hover:text-warmIvory cursor-pointer" data-lang="en">EN</button>
+            <button type="button" onclick="setLanguage('ar')" class="lang-btn px-2 py-1 rounded-lg text-warmIvory/70 hover:text-warmIvory font-arabic cursor-pointer" data-lang="ar">عربي</button>
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-toggle" type="button" class="xl:hidden p-2 rounded-xl border border-royalGold/35 text-warmIvory hover:text-royalGold hover:border-royalGold transition-colors cursor-pointer" aria-label="Buka Menu Navigasi" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="editorial-glass rounded-2xl p-5 mt-1 border border-royalGold/40">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold tracking-[0.15em] uppercase">
+          <li><button type="button" data-scene="0" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-royalGold" data-i18n="nav_home">UTAMA</button></li>
+          <li><button type="button" data-scene="1" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_about">TENTANG KAMI</button></li>
+          <li><button type="button" data-scene="2" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_studies">PENGAJIAN</button></li>
+          <li><button type="button" data-scene="3" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_campus">KEHIDUPAN MAAHAD</button></li>
+          <li><button type="button" data-scene="4" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_news">BERITA</button></li>
+          <li><button type="button" data-scene="5" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_admissions">KEMASUKAN</button></li>
+          <li><button type="button" data-scene="5" data-focus="contact" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-xl hover:bg-royalGold/15 text-warmIvory" data-i18n="nav_contact">HUBUNGI KAMI</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FLOATING 3D ENVIRONMENT CONTROLS DOCK (Bottom Center/Right)        -->
+  <!-- ===================================================================== -->
+  <div id="controls-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 editorial-glass px-3 py-2 rounded-full border border-royalGold/40 shadow-2xl max-w-[95vw]">
+    <!-- Current Scene Indicator -->
+    <div class="hidden md:flex items-center gap-2 px-3 py-1 border-r border-royalGold/25 text-xs">
+      <span id="scene-index-badge" class="font-serif text-royalGold font-semibold">01 / 06</span>
+      <span id="scene-title-badge" class="text-warmIvory/85 truncate max-w-[145px]">Pintu Gerbang Utama</span>
+    </div>
+
+    <!-- Day / Night Lighting Toggle -->
+    <button id="toggle-lighting-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Tukar Pencahayaan Siang / Malam">
+      <svg id="icon-sun" class="w-4 h-4 text-royalGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <svg id="icon-moon" class="w-4 h-4 text-royalGold hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+      <span id="lighting-label" class="hidden sm:inline">Pagi</span>
+    </button>
+
+    <!-- Free-Look 360 Exploration Toggle -->
+    <button id="toggle-freelook-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Mod Pandangan Bebas 360°">
+      <svg class="w-4 h-4 text-royalGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 0v20M2 12h20" />
+      </svg>
+      <span id="freelook-label" class="hidden sm:inline">Pandangan Bebas</span>
+    </button>
+
+    <!-- Reset Camera Button -->
+    <button id="reset-camera-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Tetapkan Semula Kamera">
+      <svg class="w-4 h-4 text-royalGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5" />
+      </svg>
+      <span class="hidden lg:inline">Reset</span>
+    </button>
+
+    <!-- Ambient Web Audio Toggle -->
+    <button id="toggle-audio-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Bunyi Suasana Persekitaran">
+      <svg id="icon-audio-off" class="w-4 h-4 text-warmIvory/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg id="icon-audio-on" class="w-4 h-4 text-royalGold hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+
+    <!-- Fullscreen Toggle -->
+    <button id="toggle-fullscreen-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Skrin Penuh">
+      <svg class="w-4 h-4 text-royalGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. QUICK ACCESS OVERLAY PORTAL (Instant Structured Access Mode)       -->
+  <!-- ===================================================================== -->
+  <div id="quick-access-portal" class="hidden fixed inset-0 z-30 bg-emeraldDark/95 backdrop-blur-xl overflow-y-auto pt-24 pb-24 px-4 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-royalGold/30">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-royalGold">Direktori Maklumat Pantas</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory mt-1">Maahad Tahfiz Alhashimi</h2>
+          <p lang="ar" dir="rtl" class="font-arabic text-2xl text-royalGold mt-1">معهد تحفيظ الهاشمي</p>
+        </div>
+        <button type="button" onclick="setNavigationMode('immersive')" class="btn-gold px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer self-start">
+          Kembali ke Jelajah 3D
+        </button>
+      </div>
+
+      <div id="quick-access-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <!-- Populated dynamically from SCHOOL_CONFIG -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MAIN SCROLL-DRIVEN CINEMATIC STORYTELLING TRACK (SCENES 01 - 06)   -->
+  <!-- ===================================================================== -->
+  <main id="immersive-scroll-track" class="relative z-10">
+
+    <!-- =================================================================== -->
+    <!-- SCENE 01 — THE GRAND ENTRANCE (Scroll 0% - 15%)                     -->
+    <!-- =================================================================== -->
+    <section id="scene-01" class="scene-section min-h-[135vh] flex flex-col justify-between pt-28 pb-20 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full my-auto">
+        <div class="max-w-2xl editorial-glass rounded-3xl p-7 sm:p-10 interactive-surface">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="inline-block w-8 h-[1px] bg-royalGold"></span>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-royalGold font-semibold" data-i18n="hero_kicker">
+              THE HOUSE OF QURANIC KNOWLEDGE
+            </span>
+          </div>
+
+          <p lang="ar" dir="rtl" class="font-arabic text-3xl sm:text-5xl text-royalGold mb-3 leading-relaxed">
+            معهد تحفيظ الهاشمي
+          </p>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold text-warmIvory leading-[1.15] tracking-tight">
+            MAAHAD TAHFIZ ALHASHIMI
+          </h1>
+
+          <div class="gold-rule my-5"></div>
+
+          <p class="font-serif italic text-lg sm:text-xl text-goldLight mb-3" data-i18n="hero_tagline">
+            "Membina Generasi al-Quran, Membentuk Insan Berilmu."
+          </p>
+
+          <p class="text-sm sm:text-base text-warmIvory/85 leading-relaxed mb-8" data-i18n="hero_subtext">
+            Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam dalam suasana pembelajaran yang kondusif, beradab dan berteraskan nilai al-Quran.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <button type="button" onclick="navigateToScene(1)" class="btn-gold px-6 sm:px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.18em] cursor-pointer" data-i18n="cta_explore">
+              TEROKAI MAAHAD
+            </button>
+            <button type="button" onclick="navigateToScene(5)" class="btn-outline-gold px-6 sm:px-7 py-3.5 rounded-xl text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer" data-i18n="cta_admissions">
+              MAKLUMAT KEMASUKAN
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-warmIvory/10 flex items-center justify-between text-[11px] text-warmIvory/60">
+            <span>Visualisasi Konsep Seni Bina</span>
+            <span>Gerakkan tetikus untuk paralaks 3D</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="max-w-7xl mx-auto w-full flex justify-center">
+        <button type="button" onclick="navigateToScene(1)" class="interactive-surface flex flex-col items-center gap-2 text-warmIvory/80 hover:text-royalGold transition-colors cursor-pointer group">
+          <span class="text-[10px] uppercase tracking-[0.3em]" data-i18n="scroll_hint">Tatal Untuk Memasuki Maahad</span>
+          <div class="w-5 h-8 rounded-full border border-royalGold/60 flex justify-center p-1">
+            <span class="w-1 h-2 bg-royalGold rounded-full animate-bounce"></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 02 — THE HOUSE OF KNOWLEDGE (Scroll 15% - 45%)                -->
+    <!-- =================================================================== -->
+    <section id="scene-02" class="scene-section min-h-[155vh] flex flex-col justify-center py-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Editorial Intro Card -->
+        <div class="lg:col-span-5 editorial-glass rounded-3xl p-7 sm:p-9 interactive-surface">
+          <span class="text-[11px] uppercase tracking-[0.26em] text-royalGold font-semibold block mb-2">
+            02 — Rumah Ilmu &amp; Warisan
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory leading-tight mb-4" data-i18n="s2_title">
+            Perpustakaan &amp; Falsafah Pendidikan
+          </h2>
+          <p class="text-sm text-warmIvory/80 leading-relaxed mb-6" data-i18n="s2_desc">
+            Melangkah ke ruang ilmu yang menggabungkan tradisi pengajian Islam dengan pendekatan pendidikan tersusun. Klik pada titik interaktif di ruang perpustakaan 3D atau pilih topik di bawah untuk meneliti profil institusi.
+          </p>
+
+          <!-- Interactive Institutional Pillars Buttons (Mirrors 3D Hotspots) -->
+          <div id="library-topic-buttons" class="space-y-2.5">
+            <!-- Rendered by JS from SCHOOL_CONFIG.aboutHotspots -->
+          </div>
+        </div>
+
+        <!-- Active Hotspot / Topic Detail Drawer Card -->
+        <div class="lg:col-span-7 flex justify-end">
+          <div id="library-detail-panel" class="editorial-glass rounded-3xl p-7 sm:p-9 w-full max-w-xl interactive-surface transition-all duration-300">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <span id="lib-panel-badge" class="inline-block text-[10px] uppercase tracking-[0.22em] px-2.5 py-1 rounded-full bg-royalGold/20 text-royalGold border border-royalGold/30 mb-2">
+                  Profil Institusi
+                </span>
+                <h3 id="lib-panel-title" class="font-serif text-2xl sm:text-3xl text-warmIvory">
+                  Sejarah Maahad
+                </h3>
+              </div>
+              <button type="button" onclick="resetLibraryFocus()" class="text-xs text-warmIvory/65 hover:text-royalGold border border-warmIvory/20 rounded-lg px-2.5 py-1.5 cursor-pointer" title="Pandangan Umum Perpustakaan">
+                Pandangan Luas
+              </button>
+            </div>
+            <div class="gold-rule my-4"></div>
+            <div id="lib-panel-content" class="text-sm sm:text-base text-warmIvory/90 leading-relaxed space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-warmIvory/10 flex items-center justify-between text-xs text-royalGold/80">
+              <span>* Kandungan sedia dikemas kini oleh pentadbiran maahad</span>
+              <span class="font-arabic text-base">بيت الحكمة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 03 — THE QURANIC JOURNEY (Scroll 45% - 65%)                   -->
+    <!-- =================================================================== -->
+    <section id="scene-03" class="scene-section min-h-[150vh] flex flex-col justify-center py-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="editorial-glass rounded-3xl p-7 sm:p-10 interactive-surface">
+          <!-- Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-royalGold font-semibold block mb-2">
+                03 — Halaqah &amp; Kurikulum
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory" data-i18n="s3_title">
+                Perjalanan Pendidikan al-Quran
+              </h2>
+              <p class="text-sm text-warmIvory/80 max-w-2xl mt-2" data-i18n="s3_subtitle">
+                Struktur pengajian bersepadu yang memberi tumpuan kepada hafazan, kefahaman ilmu wahyu, penguasaan bahasa Arab, pendidikan akademik dan pembentukan akhlak.
+              </p>
+            </div>
+            <span class="text-xs px-3 py-1.5 rounded-full bg-warmIvory/10 border border-royalGold/30 text-goldLight self-start">
+              Kategori Kurikulum (Boleh Disunting)
+            </span>
+          </div>
+
+          <!-- 6 Interactive Curriculum Categories Grid -->
+          <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <!-- Rendered dynamically from SCHOOL_CONFIG.curriculum -->
+          </div>
+
+          <!-- Interactive 5-Stage Educational Journey Timeline -->
+          <div class="pt-6 border-t border-royalGold/25">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-xl text-royalGold">Tahap Perjalanan Pembelajaran Pelajar</h3>
+              <span class="text-xs text-warmIvory/60">Klik tahap untuk penerangan</span>
+            </div>
+            <div id="journey-timeline-steps" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+              <!-- Rendered dynamically from SCHOOL_CONFIG.journeyStages -->
+            </div>
+            <div id="journey-stage-detail" class="mt-4 p-4 rounded-2xl bg-emeraldDark/75 border border-royalGold/25 text-sm text-warmIvory/90">
+              <!-- Active stage description -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 04 — CAMPUS LIFE (Scroll 65% - 78%)                           -->
+    <!-- =================================================================== -->
+    <section id="scene-04" class="scene-section min-h-[135vh] flex flex-col justify-center py-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="editorial-glass rounded-3xl p-7 sm:p-10 interactive-surface">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-[11px] uppercase tracking-[0.26em] text-royalGold font-semibold">
+                  04 — Persekitaran &amp; Kemudahan
+                </span>
+                <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-royalGold/20 text-royalGold border border-royalGold/40">
+                  Visualisasi Konsep
+                </span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory" data-i18n="s4_title">
+                Kehidupan Maahad &amp; Prasarana
+              </h2>
+              <p class="text-sm text-warmIvory/80 mt-2 max-w-2xl">
+                Terokai ruang pembelajaran, ibadah dan kehidupan harian pelajar. Semua paparan kemudahan berikut adalah contoh struktur prasarana sehingga foto dan maklumat rasmi dimuat naik.
+              </p>
+            </div>
+          </div>
+
+          <!-- Facilities Interactive Cards Grid -->
+          <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Rendered dynamically from SCHOOL_CONFIG.facilities -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 05 — ACHIEVEMENTS & SCHOOL NEWS (Scroll 78% - 88%)            -->
+    <!-- =================================================================== -->
+    <section id="scene-05" class="scene-section min-h-[130vh] flex flex-col justify-center py-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="editorial-glass rounded-3xl p-7 sm:p-10 interactive-surface">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-royalGold font-semibold block mb-2">
+                05 — Galeri Pameran &amp; Warta
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory" data-i18n="s5_title">
+                Pencapaian, Aktiviti &amp; Pengumuman
+              </h2>
+            </div>
+            <span class="text-xs px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 self-start">
+              Slot Kandungan Sedia Disunting (Tiada Data Rekaan)
+            </span>
+          </div>
+
+          <!-- Functional Category Filter Tabs -->
+          <div id="news-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-royalGold/20">
+            <!-- Filter buttons injected by JS -->
+          </div>
+
+          <!-- Exhibition Cards Grid -->
+          <div id="news-exhibition-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Filtered cards injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCENE 06 — BEGIN YOUR JOURNEY / ADMISSIONS & CONTACT (88% - 100%)   -->
+    <!-- =================================================================== -->
+    <section id="scene-06" class="scene-section min-h-[150vh] flex flex-col justify-between pt-24 pb-24 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Heroic Final Portal Header -->
+        <div class="editorial-glass rounded-3xl p-7 sm:p-10 mb-8 interactive-surface">
+          <div class="max-w-3xl">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-royalGold font-semibold block mb-2">
+              06 — Gerbang Masa Depan
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-warmIvory leading-tight mb-4" data-i18n="s6_title">
+              Mulakan Perjalanan Ilmu Bersama Kami
+            </h2>
+            <p class="text-sm sm:text-base text-warmIvory/85 leading-relaxed mb-6" data-i18n="s6_subtitle">
+              Kenali Maahad Tahfiz Alhashimi dan terokai peluang pendidikan untuk anak anda.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="#admissions-tabs-anchor" class="btn-gold px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.18em]">
+                MAKLUMAT PENDAFTARAN
+              </a>
+              <a href="#enquiry-form-anchor" class="btn-outline-gold px-6 py-3.5 rounded-xl text-xs font-semibold uppercase tracking-[0.18em]">
+                HUBUNGI KAMI
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Admissions Info & Validated Frontend Enquiry Form -->
+        <div id="admissions-tabs-anchor" class="grid grid-cols-1 lg:grid-cols-12 gap-8 interactive-surface">
+          <!-- Left 6 Cols: Editable Admissions Information Tabs -->
+          <div class="lg:col-span-6 editorial-glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl text-warmIvory mb-2">Panduan Kemasukan Pelajar</h3>
+              <p class="text-xs text-warmIvory/70 mb-5">Pilih bahagian di bawah untuk menyemak maklumat pendaftaran rasmi.</p>
+
+              <div id="admissions-tab-buttons" class="flex flex-wrap gap-2 mb-6">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div id="admissions-tab-content" class="p-5 rounded-2xl bg-emeraldDark/80 border border-royalGold/30 text-sm text-warmIvory/90 leading-relaxed min-h-[210px]">
+                <!-- Active tab content -->
+              </div>
+            </div>
+
+            <!-- Editable WhatsApp & Official Contact Box -->
+            <div class="mt-6 pt-5 border-t border-royalGold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-royalGold block">Talian Pertanyaan Rasmi</span>
+                <span id="official-phone-display" class="text-sm text-warmIvory font-medium">[Masukkan nombor telefon rasmi]</span>
+              </div>
+              <button type="button" onclick="handleWhatsAppConfigClick()" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer self-start">
+                <span>Konfigurasi WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Validated Frontend Enquiry Form -->
+          <div id="enquiry-form-anchor" class="lg:col-span-6 editorial-glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-serif text-2xl text-warmIvory">Borang Pertanyaan Kemasukan</h3>
+                <p class="text-xs text-warmIvory/75 mt-1">Isi maklumat di bawah untuk pertanyaan awal ibu bapa atau penjaga.</p>
+              </div>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0">
+                Mod Demonstrasi
+              </span>
+            </div>
+
+            <!-- Clear Demonstration Mode Notice -->
+            <div class="p-3 rounded-xl bg-midnightNavy/80 border border-royalGold/30 text-xs text-warmIvory/80 mb-5">
+              <strong>Makluman Sistem:</strong> Borang ini beroperasi dalam <em>Mod Demonstrasi</em> (pengesahan paparan hadapan sahaja) sehingga pautan pelayan atau e-mel rasmi maahad disambungkan.
+            </div>
+
+            <form id="admissions-enquiry-form" novalidate class="space-y-4">
+              <div>
+                <label for="parentName" class="block text-xs font-medium text-warmIvory/90 mb-1">Nama Ibu Bapa atau Penjaga <span class="text-royalGold">*</span></label>
+                <input id="parentName" name="parentName" type="text" required placeholder="Contoh: Ahmad bin Abdullah" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
+                <p id="err-parentName" class="hidden text-xs text-rose-300 mt-1"></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                  <label for="studentName" class="block text-xs font-medium text-warmIvory/90 mb-1">Nama Bakal Pelajar <span class="text-royalGold">*</span></label>
+                  <input id="studentName" name="studentName" type="text" required placeholder="Nama penuh bakal pelajar" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
+                  <p id="err-studentName" class="hidden text-xs text-rose-300 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="studentAge" class="block text-xs font-medium text-warmIvory/90 mb-1">Umur (Tahun) <span class="text-royalGold">*</span></label>
+                  <input id="studentAge" name="studentAge" type="number" min="5" max="25" required placeholder="Contoh: 13" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
+                  <p id="err-studentAge" class="hidden text-xs text-rose-300 mt-1"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="phone" class="block text-xs font-medium text-warmIvory/90 mb-1">Nombor Telefon <span class="text-royalGold">*</span></label>
+                  <input id="phone" name="phone" type="tel" required placeholder="Contoh: 012-3456789" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
+                  <p id="err-phone" class="hidden text-xs text-rose-300 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="block text-xs font-medium text-warmIvory/90 mb-1">Alamat E-mel <span class="text-royalGold">*</span></label>
+                  <input id="email" name="email" type="email" required placeholder="nama@contoh.com" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold" />
+                  <p id="err-email" class="hidden text-xs text-rose-300 mt-1"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="enquiryMessage" class="block text-xs font-medium text-warmIvory/90 mb-1">Pertanyaan <span class="text-royalGold">*</span></label>
+                <textarea id="enquiryMessage" name="enquiryMessage" rows="3" required placeholder="Nyatakan pertanyaan berkaitan kemasukan, sesi pengajian atau temujanji lawatan..." class="w-full px-4 py-2.5 rounded-xl bg-emeraldDark/90 border border-royalGold/35 text-sm text-warmIvory placeholder-warmIvory/40 focus:outline-none focus:border-royalGold"></textarea>
+                <p id="err-enquiryMessage" class="hidden text-xs text-rose-300 mt-1"></p>
+              </div>
+
+              <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] cursor-pointer">
+                SEMAK &amp; SIMULASIKAN PENGHANTARAN
+              </button>
+            </form>
+
+            <!-- Form Feedback Box (Honest Demonstration Feedback) -->
+            <div id="form-feedback-box" class="hidden mt-4 p-4 rounded-2xl bg-emeraldDeep border border-royalGold text-xs text-warmIvory leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 7. ELEGANT DARK EMERALD FOOTER                                      -->
+      <!-- =================================================================== -->
+      <footer class="max-w-7xl mx-auto w-full mt-16 interactive-surface">
+        <div class="editorial-glass rounded-3xl p-8 sm:p-10 border border-royalGold/35">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-royalGold/20">
+            <!-- Brand & Arabic Motto -->
+            <div class="md:col-span-5">
+              <p lang="ar" dir="rtl" class="font-arabic text-3xl text-royalGold mb-1">معهد تحفيظ الهاشمي</p>
+              <h3 class="font-serif text-2xl text-warmIvory tracking-wide">MAAHAD TAHFIZ ALHASHIMI</h3>
+              <p class="font-serif italic text-goldLight text-base mt-3">"Ilmu. Hafazan. Akhlak."</p>
+              <p class="text-xs text-warmIvory/70 mt-3 leading-relaxed max-w-sm">
+                Institusi pendidikan al-Quran dan pembentukan sahsiah. Segala maklumat terperinci tertakluk kepada pengesahan rasmi pihak pentadbiran maahad.
+              </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="md:col-span-3">
+              <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-royalGold mb-4">Pautan Pantas</h4>
+              <ul class="space-y-2 text-xs text-warmIvory/80">
+                <li><button type="button" onclick="navigateToScene(0)" class="hover:text-royalGold cursor-pointer">Utama</button></li>
+                <li><button type="button" onclick="navigateToScene(1)" class="hover:text-royalGold cursor-pointer">Tentang Kami &amp; Falsafah</button></li>
+                <li><button type="button" onclick="navigateToScene(2)" class="hover:text-royalGold cursor-pointer">Kurikulum &amp; Pengajian</button></li>
+                <li><button type="button" onclick="navigateToScene(3)" class="hover:text-royalGold cursor-pointer">Kehidupan Maahad</button></li>
+                <li><button type="button" onclick="navigateToScene(4)" class="hover:text-royalGold cursor-pointer">Berita &amp; Pencapaian</button></li>
+                <li><button type="button" onclick="navigateToScene(5)" class="hover:text-royalGold cursor-pointer">Kemasukan &amp; Hubungi Kami</button></li>
+              </ul>
+            </div>
+
+            <!-- Institutional Contact Placeholders -->
+            <div class="md:col-span-4">
+              <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-royalGold mb-4">Maklumat Perhubungan</h4>
+              <ul class="space-y-2.5 text-xs text-warmIvory/80">
+                <li><strong class="text-warmIvory">Lokasi:</strong> [Masukkan alamat penuh rasmi maahad]</li>
+                <li><strong class="text-warmIvory">Telefon:</strong> [Masukkan nombor telefon rasmi]</li>
+                <li><strong class="text-warmIvory">E-mel:</strong> [Masukkan alamat e-mel rasmi]</li>
+                <li><strong class="text-warmIvory">Media Sosial:</strong> [Pautan rasmi akan dipaparkan setelah dikonfigurasi]</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-warmIvory/65">
+            <p>&copy; <span id="copyright-year"></span> Maahad Tahfiz Alhashimi. Hak Cipta Terpelihara.</p>
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="openPrivacyModal()" class="hover:text-royalGold underline decoration-royalGold/40 cursor-pointer">Notis Privasi</button>
+              <span>|</span>
+              <span>The House of Quranic Knowledge</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. LIGHTBOX / MODAL FOR FACILITIES, PRIVACY & CONFIG INSPECTOR        -->
+  <!-- ===================================================================== -->
+  <div id="editorial-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="editorial-glass rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-royalGold/50 relative max-h-[90vh] overflow-y-auto">
+      <button id="close-modal-btn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-royalGold/40 flex items-center justify-center text-warmIvory hover:bg-royalGold hover:text-emeraldDeep transition-colors cursor-pointer" aria-label="Tutup">
+        ✕
+      </button>
+      <span id="modal-badge" class="inline-block text-[10px] uppercase tracking-[0.22em] px-2.5 py-1 rounded-full bg-royalGold/20 text-royalGold border border-royalGold/35 mb-3">
+        Visualisasi Konsep
+      </span>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl text-warmIvory mb-3">Tajuk</h3>
+      <div id="modal-visual-box" class="w-full h-52 sm:h-64 rounded-2xl bg-gradient-to-br from-emeraldDeep via-emeraldDark to-midnightNavy border border-royalGold/30 flex flex-col items-center justify-center p-6 text-center mb-5 relative overflow-hidden islamic-lattice-bg">
+        <!-- SVG Architectural Illustration + Placeholder Label -->
+        <svg class="w-16 h-16 text-royalGold/80 mb-3" viewBox="0 0 64 64" fill="none">
+          <path d="M12 54V28C12 17 32 8 32 8C32 8 52 17 52 28V54H12Z" stroke="currentColor" stroke-width="1.6" />
+          <path d="M22 54V34C22 27 32 21 32 21C32 21 42 27 42 34V54" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="32" cy="15" r="2.5" fill="currentColor" />
+        </svg>
+        <p class="text-xs uppercase tracking-[0.2em] text-royalGold font-semibold">[Masukkan gambar sebenar]</p>
+        <p class="text-[11px] text-warmIvory/65 mt-1">Slot Galeri Foto Rasmi Maahad Tahfiz Alhashimi</p>
+      </div>
+      <div id="modal-body" class="text-sm text-warmIvory/90 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CENTRALIZED CONFIGURATION, I18N & THREE.JS ARCHITECTURAL ENGINE    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED SCHOOL CONTENT CONFIGURATION (SCHOOL_CONFIG)
+     * Penting: Tiada fakta sejarah rekaan, nama guru rekaan, statistik palsu
+     * atau nombor telefon rekaan dimasukkan. Semua ruang sedia untuk dikemas kini.
+     * =========================================================================
+     */
+    const SCHOOL_CONFIG = {
+      name: "MAAHAD TAHFIZ ALHASHIMI",
+      arabicName: "معهد تحفيظ الهاشمي", // Tertakluk kepada pengesahan rasmi pihak maahad
+      englishConcept: "THE HOUSE OF QURANIC KNOWLEDGE",
+      tagline: "Membina Generasi al-Quran, Membentuk Insan Berilmu.",
+      supportingText: "Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam.",
+      logoPlaceholder: "[Masukkan logo rasmi]",
+      contact: {
+        address: "[Masukkan alamat penuh rasmi maahad]",
+        phone: "[Masukkan nombor telefon rasmi]",
+        email: "[Masukkan alamat e-mel rasmi]",
+        whatsappNumber: "", // Contoh format apabila dikonfigurasi: "60123456789"
+        whatsappDefaultText: "Assalamualaikum Maahad Tahfiz Alhashimi, saya ingin bertanya mengenai maklumat kemasukan pelajar.",
+        socials: {
+          facebook: "",
+          instagram: "",
+          youtube: ""
+        }
+      },
+      // Scene 02: Interactive Library Hotspots (3D coordinates + Editorial Panels)
+      aboutHotspots: [
+        {
+          id: "sejarah",
+          label: "Sejarah Maahad",
+          arabic: "تاريخ المعهد",
+          badge: "Warisan & Penubuhan",
+          pos3D: { x: -4.2, y: 2.2, z: -26 },
+          cameraTarget: { x: -2.0, y: 2.4, z: -20 },
+          content: [
+            "[Masukkan sejarah sebenar maahad — latar belakang penubuhan, pengasas serta perkembangan institusi secara rasmi.]",
+            "Ruang ini disediakan khas untuk mendokumentasikan perjalanan penubuhan Maahad Tahfiz Alhashimi sebagai pusat pengajian al-Quran dan pembentukan akhlak."
+          ]
+        },
+        {
+          id: "visi-misi",
+          label: "Visi dan Misi",
+          arabic: "الرؤية والرسالة",
+          badge: "Hala Tuju Institusi",
+          pos3D: { x: 0, y: 3.1, z: -34 },
+          cameraTarget: { x: 0, y: 2.8, z: -26 },
+          content: [
+            "<strong>Visi:</strong> [Masukkan penyataan visi rasmi Maahad Tahfiz Alhashimi.]",
+            "<strong>Misi:</strong> [Masukkan penyataan misi rasmi — meliputi kecemerlangan hafazan al-Quran, penguasaan ilmu Islam, pembangunan akademik dan pembentukan sahsiah mulia.]"
+          ]
+        },
+        {
+          id: "falsafah",
+          label: "Falsafah Pendidikan",
+          arabic: "فلسفة التربية",
+          badge: "Teras Tarbiah",
+          pos3D: { x: 4.2, y: 2.2, z: -28 },
+          cameraTarget: { x: 2.0, y: 2.4, z: -21 },
+          content: [
+            "[Masukkan falsafah pendidikan rasmi maahad.]",
+            "Pendekatan pendidikan menekankan keseimbangan antara hafazan al-Quran, kefahaman ilmu wahyu, adab menuntut ilmu serta kesiapsiagaan menghadapi cabaran semasa."
+          ]
+        },
+        {
+          id: "pentadbiran",
+          label: "Pentadbiran",
+          arabic: "الإدارة",
+          badge: "Pengurusan & Tadbir Urus",
+          pos3D: { x: -3.8, y: 1.9, z: -42 },
+          cameraTarget: { x: -1.8, y: 2.3, z: -35 },
+          content: [
+            "<strong>Mudir / Pengetua:</strong> [Masukkan nama dan profil rasmi Mudir / Pengetua]",
+            "<strong>Barisan Pentadbiran:</strong> [Masukkan struktur organisasi dan jawatankuasa pengurusan maahad]"
+          ]
+        },
+        {
+          id: "tenaga-pengajar",
+          label: "Tenaga Pengajar",
+          arabic: "الهيئة التدريسية",
+          badge: "Asatizah & Pendidik",
+          pos3D: { x: 3.8, y: 1.9, z: -44 },
+          cameraTarget: { x: 1.8, y: 2.3, z: -36 },
+          content: [
+            "[Masukkan senarai dan kelayakan rasmi barisan asatizah serta guru akademik.]",
+            "Setiap tenaga pengajar membimbing pelajar secara dekat dalam aspek bacaan bertajwid, hafazan berdisiplin dan penghayatan adab."
+          ]
+        }
+      ],
+      // Scene 03: Provisional Editable Program Categories
+      curriculum: [
+        {
+          code: "01",
+          title: "Hafazan al-Quran",
+          arabic: "تحفيظ القرآن",
+          summary: "Bimbingan hafazan al-Quran secara sistematik mengikut tahap kemampuan dan halaqah pelajar.",
+          details: "[Masukkan perincian sukatan hafazan, kaedah talaqqi musyafahah dan sistem murajaah mengikut kurikulum sebenar maahad.]"
+        },
+        {
+          code: "02",
+          title: "Tajwid dan Tilawah",
+          arabic: "التجويد والتلاوة",
+          summary: "Pemantapan makhraj huruf, sifat huruf serta hukum tajwid bagi memastikan bacaan yang tepat dan fasih.",
+          details: "[Masukkan perincian kelas tajwid teori dan amali serta bimbingan tahsin al-Quran.]"
+        },
+        {
+          code: "03",
+          title: "Pengajian Islam",
+          arabic: "الدراسات الإسلامية",
+          summary: "Asas fardu ain, akidah, feqah, sirah nabawiyah dan akhlak sebagai teras amalan harian.",
+          details: "[Masukkan senarai kitab atau modul pengajian Islam yang diguna pakai di maahad.]"
+        },
+        {
+          code: "04",
+          title: "Bahasa Arab",
+          arabic: "اللغة العربية",
+          summary: "Penguasaan asas pertuturan, pembacaan dan tatabahasa Arab untuk memahami sumber ilmu Islam.",
+          details: "[Masukkan tahap dan silibus pengajaran Bahasa Arab rasmi maahad.]"
+        },
+        {
+          code: "05",
+          title: "Pendidikan Akademik",
+          arabic: "التعليم الأكاديمي",
+          summary: "Kesinambungan mata pelajaran teras akademik selaras dengan keperluan pendidikan semasa.",
+          details: "[Masukkan maklumat aliran akademik atau peperiksaan rasmi yang ditawarkan sekiranya berkenaan.]"
+        },
+        {
+          code: "06",
+          title: "Pembentukan Sahsiah",
+          arabic: "بناء الشخصية",
+          summary: "Tarbiah rohani, disiplin kendiri, kepimpinan pelajar dan adab bermasyarakat.",
+          details: "[Masukkan program usrah, qiamullail, khidmat masyarakat dan pembinaan sahsiah pelajar.]"
+        }
+      ],
+      // Scene 03: Educational Journey Timeline Stages
+      journeyStages: [
+        {
+          step: "Tahap 01",
+          title: "Asas Pembelajaran",
+          description: "Penilaian tahap bacaan, pemantapan kelancaran tilawah serta penyesuaian diri dengan budaya adab dan disiplin kehidupan di maahad."
+        },
+        {
+          step: "Tahap 02",
+          title: "Pengukuhan Ilmu",
+          description: "Memperkukuh hukum tajwid, asas Bahasa Arab dan kefahaman fardu ain sebagai landasan kukuh sebelum melangkah ke hafazan intensif."
+        },
+        {
+          step: "Tahap 03",
+          title: "Pembinaan Hafazan",
+          description: "Proses hafazan baharu (sabaq) dan ulangan berkala (murajaah) di bawah bimbingan guru halaqah mengikut kadar yang disusun."
+        },
+        {
+          step: "Tahap 04",
+          title: "Penghayatan al-Quran",
+          description: "Menghubungkan hafazan dengan tadabbur makna ayat-ayat al-Quran serta pengamalan dalam solat dan ibadah harian."
+        },
+        {
+          step: "Tahap 05",
+          title: "Pembentukan Sahsiah",
+          description: "Melahirkan insan berakhlak mulia, berdisiplin, menghormati ibu bapa dan guru, serta bersedia berbakti kepada ummah."
+        }
+      ],
+      // Scene 04: Campus Facilities (Clearly marked as Concept / Editable Placeholders)
+      facilities: [
+        {
+          id: "bilik-darjah",
+          title: "Bilik Darjah",
+          tag: "Visualisasi Konsep",
+          short: "Ruang pembelajaran kondusif untuk kelas pengajian dan akademik.",
+          details: "[Masukkan gambar sebenar dan keterangan kapasiti serta kemudahan bilik darjah Maahad Tahfiz Alhashimi.]"
+        },
+        {
+          id: "asrama",
+          title: "Asrama",
+          tag: "Visualisasi Konsep",
+          short: "Penginapan pelajar yang tersusun dengan penyeliaan warden.",
+          details: "[Masukkan gambar sebenar dan maklumat kemudahan asrama pelajar.]"
+        },
+        {
+          id: "surau",
+          title: "Surau",
+          tag: "Visualisasi Konsep",
+          short: "Pusat solat berjemaah, halaqah al-Quran dan aktiviti kerohanian.",
+          details: "[Masukkan gambar sebenar dan maklumat surau utama maahad.]"
+        },
+        {
+          id: "perpustakaan",
+          title: "Perpustakaan",
+          tag: "Visualisasi Konsep",
+          short: "Sudut rujukan kitab turath, bahan bacaan Islam dan buku akademik.",
+          details: "[Masukkan gambar sebenar dan maklumat koleksi bahan bacaan perpustakaan.]"
+        },
+        {
+          id: "dewan-makan",
+          title: "Dewan Makan",
+          tag: "Visualisasi Konsep",
+          short: "Ruang sajian harian pelajar yang bersih dan teratur.",
+          details: "[Masukkan gambar sebenar dan maklumat penyediaan makanan pelajar.]"
+        },
+        {
+          id: "aktiviti-pelajar",
+          title: "Aktiviti Pelajar",
+          tag: "Contoh Program",
+          short: "Program mingguan seperti usrah, tazkirah dan latihan pidato.",
+          details: "[Masukkan gambar sebenar aktiviti pelajar dan jadual program pembangunan sahsiah.]"
+        },
+        {
+          id: "kokurikulum",
+          title: "Kokurikulum",
+          tag: "Contoh Program",
+          short: "Aktiviti riadah, sukan sunnah dan kelab pelajar yang seimbang.",
+          details: "[Masukkan gambar sebenar dan senarai aktiviti kokurikulum rasmi maahad.]"
+        }
+      ],
+      // Scene 05: Achievements & News (Editable Exhibition Slots — No Invented Statistics)
+      exhibitionItems: [
+        {
+          category: "Pencapaian Pelajar",
+          date: "[Tarikh Rasmi]",
+          title: "Rekod Pencapaian Pelajar Maahad",
+          summary: "[Masukkan pencapaian rasmi pelajar yang telah disahkan oleh pihak pentadbiran maahad. Tiada keputusan atau statistik rekaan dipaparkan.]"
+        },
+        {
+          category: "Pencapaian Hafazan",
+          date: "[Tarikh Rasmi]",
+          title: "Perkembangan & Khatam Hafazan",
+          summary: "[Masukkan catatan rasmi pencapaian hafazan pelajar mengikut rekod akademik dan halaqah maahad.]"
+        },
+        {
+          category: "Program Maahad",
+          date: "[Tarikh Rasmi]",
+          title: "Program Ihyā’ & Majlis Ilmu",
+          summary: "[Masukkan maklumat program rasmi tahunan atau bulanan yang dianjurkan oleh Maahad Tahfiz Alhashimi.]"
+        },
+        {
+          category: "Aktiviti Semasa",
+          date: "[Tarikh Rasmi]",
+          title: "Laporan Aktiviti Semasa Pelajar",
+          summary: "[Masukkan ringkasan aktiviti terkini pelajar di dalam atau di luar kawasan maahad.]"
+        },
+        {
+          category: "Berita Terkini",
+          date: "[Tarikh Rasmi]",
+          title: "Warta & Perkembangan Institusi",
+          summary: "[Masukkan berita terkini berkaitan pembangunan, lawatan rasmi atau inisiatif pendidikan maahad.]"
+        },
+        {
+          category: "Pengumuman Rasmi",
+          date: "[Tarikh Rasmi]",
+          title: "Notis Pentadbiran & Takwim",
+          summary: "[Masukkan pengumuman rasmi untuk perhatian ibu bapa, penjaga dan komuniti maahad.]"
+        }
+      ],
+      // Scene 06: Editable Admissions Information
+      admissionsTabs: [
+        {
+          id: "syarat",
+          label: "Syarat Kemasukan",
+          content: "<strong>Syarat Umum Kemasukan:</strong><br/>• [Masukkan had umur dan tahap pengajian yang layak memohon]<br/>• [Masukkan keperluan asas bacaan al-Quran / sesi temuduga penilaian]<br/>• [Masukkan syarat kesihatan dan kesediaan mengikuti peraturan asrama/maahad]"
+        },
+        {
+          id: "proses",
+          label: "Proses Permohonan",
+          content: "<strong>Langkah Permohonan Kemasukan:</strong><br/>1. [Masukkan langkah pendaftaran borang rasmi]<br/>2. [Masukkan maklumat sesi temuduga / ujian penilaian bacaan]<br/>3. [Masukkan proses surat tawaran dan pengesahan pendaftaran]"
+        },
+        {
+          id: "dokumen",
+          label: "Dokumen Diperlukan",
+          content: "<strong>Senarai Dokumen Sokongan:</strong><br/>• Salinan MyKid / Kad Pengenalan bakal pelajar<br/>• Salinan Kad Pengenalan ibu bapa / penjaga<br/>• [Masukkan salinan rekod sekolah terdahulu atau dokumen tambahan yang diperlukan]"
+        },
+        {
+          id: "yuran",
+          label: "Maklumat Yuran",
+          content: "<strong>Struktur Yuran Pengajian:</strong><br/>[Masukkan maklumat kadar yuran pendaftaran, yuran bulanan atau keperluan asrama secara rasmi. Hubungi pejabat pentadbiran untuk perincian terkini.]"
+        },
+        {
+          id: "tarikh",
+          label: "Tarikh Pengambilan",
+          content: "<strong>Takwim & Sesi Pengambilan:</strong><br/>[Masukkan tarikh buka permohonan, tarikh temuduga dan tarikh pendaftaran masuk sesi pengajian baharu.]"
+        },
+        {
+          id: "faq",
+          label: "Soalan Lazim",
+          content: "<strong>Soalan Lazim Ibu Bapa:</strong><br/><em>S: Bagaimana sesi penilaian kemasukan dijalankan?</em><br/>J: [Masukkan jawapan rasmi pihak maahad.]<br/><br/><em>S: Adakah kemudahan asrama disediakan?</em><br/>J: [Masukkan maklumat penginapan pelajar.]"
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * TRILINGUAL INTERFACE TRANSLATIONS (BM / EN / AR)
+     * =========================================================================
+     */
+    const TRANSLATIONS = {
+      ms: {
+        nav_home: "UTAMA",
+        nav_about: "TENTANG KAMI",
+        nav_studies: "PENGAJIAN",
+        nav_campus: "KEHIDUPAN MAAHAD",
+        nav_news: "BERITA",
+        nav_admissions: "KEMASUKAN",
+        nav_contact: "HUBUNGI KAMI",
+        mode_immersive: "Jelajah 3D",
+        mode_quick: "Akses Pantas",
+        hero_kicker: "THE HOUSE OF QURANIC KNOWLEDGE",
+        hero_tagline: "\"Membina Generasi al-Quran, Membentuk Insan Berilmu.\"",
+        hero_subtext: "Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam dalam suasana pembelajaran yang kondusif, beradab dan berteraskan nilai al-Quran.",
+        cta_explore: "TEROKAI MAAHAD",
+        cta_admissions: "MAKLUMAT KEMASUKAN",
+        scroll_hint: "Tatal Untuk Memasuki Maahad",
+        s2_title: "Perpustakaan & Falsafah Pendidikan",
+        s2_desc: "Melangkah ke ruang ilmu yang menggabungkan tradisi pengajian Islam dengan pendekatan pendidikan tersusun. Klik pada titik interaktif di ruang perpustakaan 3D atau pilih topik di bawah untuk meneliti profil institusi.",
+        s3_title: "Perjalanan Pendidikan al-Quran",
+        s3_subtitle: "Struktur pengajian bersepadu yang memberi tumpuan kepada hafazan, kefahaman ilmu wahyu, penguasaan bahasa Arab, pendidikan akademik dan pembentukan akhlak.",
+        s4_title: "Kehidupan Maahad & Prasarana",
+        s5_title: "Pencapaian, Aktiviti & Pengumuman",
+        s6_title: "Mulakan Perjalanan Ilmu Bersama Kami",
+        s6_subtitle: "Kenali Maahad Tahfiz Alhashimi dan terokai peluang pendidikan untuk anak anda."
+      },
+      en: {
+        nav_home: "HOME",
+        nav_about: "ABOUT US",
+        nav_studies: "ACADEMICS",
+        nav_campus: "CAMPUS LIFE",
+        nav_news: "NEWS",
+        nav_admissions: "ADMISSIONS",
+        nav_contact: "CONTACT US",
+        mode_immersive: "3D Tour",
+        mode_quick: "Quick Access",
+        hero_kicker: "THE HOUSE OF QURANIC KNOWLEDGE",
+        hero_tagline: "\"Nurturing a Quranic Generation, Shaping Scholars of Character.\"",
+        hero_subtext: "Embark on a journey of sacred knowledge, Quranic memorization, character development, and holistic Islamic education.",
+        cta_explore: "EXPLORE MAAHAD",
+        cta_admissions: "ADMISSIONS INFO",
+        scroll_hint: "Scroll to Enter the Academy",
+        s2_title: "Library & Educational Philosophy",
+        s2_desc: "Step into a sanctuary of knowledge uniting classical Islamic scholarship with structured education. Select an interactive hotspot in the 3D library or choose a pillar below.",
+        s3_title: "The Quranic Educational Journey",
+        s3_subtitle: "An integrated learning framework uniting Quranic memorization, Tajwid, Islamic studies, Arabic language, academics, and moral upbringing.",
+        s4_title: "Campus Life & Facilities",
+        s5_title: "Achievements, Activities & Announcements",
+        s6_title: "Begin Your Journey of Knowledge With Us",
+        s6_subtitle: "Discover Maahad Tahfiz Alhashimi and explore educational opportunities for your child."
+      },
+      ar: {
+        nav_home: "الرئيسية",
+        nav_about: "عن المعهد",
+        nav_studies: "الدراسة",
+        nav_campus: "الحياة الطلابية",
+        nav_news: "الأخبار",
+        nav_admissions: "القبول والتسجيل",
+        nav_contact: "اتصل بنا",
+        mode_immersive: "جولة ثلاثية الأبعاد",
+        mode_quick: "وصول سريع",
+        hero_kicker: "بيت المعرفة القرآنية",
+        hero_tagline: "\"بناء جيل القرآن، وتنشئة الإنسان العالم العامل.\"",
+        hero_subtext: "رحلة في رحاب العلم الشرعي، وتحفيظ القرآن الكريم، وبناء الشخصية الإسلامية في بيئة تربوية ملهمة.",
+        cta_explore: "استكشف المعهد",
+        cta_admissions: "معلومات القبول",
+        scroll_hint: "مرر للأسفل لدخول المعهد",
+        s2_title: "المكتبة وفلسفة التعليم",
+        s2_desc: "ادخل إلى رحاب العلم حيث تلتقي أصالة التراث الإسلامي بالمنهجية التربوية المنظمة. اختر إحدى النقاط التفاعلية لاستعراض بيانات المعهد.",
+        s3_title: "مسيرة التعليم القرآني",
+        s3_subtitle: "منظومة تعليمية متكاملة تجمع بين تحفيظ القرآن الكريم والتجويد والعلوم الشرعية واللغة العربية وبناء الأخلاق.",
+        s4_title: "الحياة في المعهد والمرافق",
+        s5_title: "الإنجازات والأنشطة والإعلانات",
+        s6_title: "ابدأ رحلة العلم معنا",
+        s6_subtitle: "تعرف على معهد تحفيظ الهاشمي واستكشف الفرص التعليمية لأبنائكم."
+      }
+    };
+
+    let currentLang = 'ms';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add('bg-royalGold/25', 'text-royalGold');
+          btn.classList.remove('text-warmIvory/70');
+        } else {
+          btn.classList.remove('bg-royalGold/25', 'text-royalGold');
+          btn.classList.add('text-warmIvory/70');
+        }
+      });
+
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ms;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * UI RENDERING FROM SCHOOL_CONFIG
+     * =========================================================================
+     */
+    let activeHotspotId = SCHOOL_CONFIG.aboutHotspots[0].id;
+    let activeStageIdx = 0;
+    let activeNewsFilter = "Semua";
+    let activeAdmissionTabId = SCHOOL_CONFIG.admissionsTabs[0].id;
+    let libraryFocusOverride = null; // { x, y, z } when user clicks a hotspot
+
+    function renderDynamicSections() {
+      // 1. Scene 02: Library Topic Buttons & Initial Detail Panel
+      const topicContainer = document.getElementById('library-topic-buttons');
+      topicContainer.innerHTML = SCHOOL_CONFIG.aboutHotspots.map((item, idx) => `
+        <button type="button" onclick="selectLibraryHotspot('${item.id}')" id="topic-btn-${item.id}"
+          class="w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${idx === 0 ? 'bg-royalGold/20 border-royalGold text-warmIvory' : 'bg-emeraldDark/60 border-warmIvory/15 text-warmIvory/80 hover:border-royalGold/60'}">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-royalGold/20 text-royalGold text-xs font-serif flex items-center justify-center">0${idx + 1}</span>
+            <span class="text-sm font-medium">${item.label}</span>
+          </div>
+          <span lang="ar" dir="rtl" class="font-arabic text-base text-royalGold/90">${item.arabic}</span>
+        </button>
+      `).join('');
+      updateLibraryPanel(SCHOOL_CONFIG.aboutHotspots[0]);
+
+      // 2. Scene 03: 6 Curriculum Categories
+      const curriculumGrid = document.getElementById('curriculum-grid');
+      curriculumGrid.innerHTML = SCHOOL_CONFIG.curriculum.map((prog, index) => `
+        <div class="rounded-2xl bg-emeraldDark/75 border border-royalGold/25 p-5 hover:border-royalGold/65 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-serif text-lg text-royalGold font-semibold">${prog.code}</span>
+              <span lang="ar" dir="rtl" class="font-arabic text-lg text-royalGold/85">${prog.arabic}</span>
+            </div>
+            <h3 class="font-serif text-xl text-warmIvory mb-2">${prog.title}</h3>
+            <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">${prog.summary}</p>
+          </div>
+          <div>
+            <button type="button" onclick="toggleCurriculumExpand(${index})" class="text-xs text-royalGold hover:text-goldLight font-semibold flex items-center gap-1.5 cursor-pointer">
+              <span id="curr-btn-label-${index}">Lihat Perincian</span>
+              <span>▾</span>
+            </button>
+            <div id="curr-detail-${index}" class="hidden mt-3 pt-3 border-t border-warmIvory/10 text-xs text-warmIvory/75 leading-relaxed">
+              ${prog.details}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // 3. Scene 03: 5-Stage Educational Journey Timeline
+      const timelineContainer = document.getElementById('journey-timeline-steps');
+      timelineContainer.innerHTML = SCHOOL_CONFIG.journeyStages.map((st, idx) => `
+        <button type="button" onclick="selectJourneyStage(${idx})" id="stage-btn-${idx}"
+          class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${idx === 0 ? 'bg-royalGold text-emeraldDeep border-royalGold font-semibold' : 'bg-emeraldDark/70 border-royalGold/25 text-warmIvory/85 hover:border-royalGold'}">
+          <span class="block text-[10px] uppercase tracking-widest opacity-80 mb-1">${st.step}</span>
+          <span class="block font-serif text-sm sm:text-base">${st.title}</span>
+        </button>
+      `).join('');
+      selectJourneyStage(0);
+
+      // 4. Scene 04: Campus Facilities
+      const facilitiesGrid = document.getElementById('facilities-grid');
+      facilitiesGrid.innerHTML = SCHOOL_CONFIG.facilities.map(fac => `
+        <div onclick="openFacilityModal('${fac.id}')" class="group rounded-2xl bg-emeraldDark/75 border border-royalGold/25 p-5 hover:border-royalGold hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="w-full h-28 rounded-xl bg-gradient-to-br from-emeraldDeep to-midnightNavy border border-royalGold/20 mb-4 flex flex-col items-center justify-center relative overflow-hidden islamic-lattice-bg">
+              <span class="text-[10px] uppercase tracking-widest text-royalGold/90 px-2 py-0.5 rounded bg-emeraldDark/80 border border-royalGold/30">
+                ${fac.tag}
+              </span>
+              <span class="text-[10px] text-warmIvory/55 mt-1.5">[Masukkan gambar sebenar]</span>
+            </div>
+            <h3 class="font-serif text-lg text-warmIvory group-hover:text-royalGold transition-colors">${fac.title}</h3>
+            <p class="text-xs text-warmIvory/75 mt-1.5 leading-relaxed">${fac.short}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-warmIvory/10 flex items-center justify-between text-[11px] text-royalGold">
+            <span>Lihat Paparan Penuh</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join('');
+
+      // 5. Scene 05: News & Achievements Filters + Cards
+      const categories = ["Semua", ...new Set(SCHOOL_CONFIG.exhibitionItems.map(i => i.category))];
+      const filterTabs = document.getElementById('news-filter-tabs');
+      filterTabs.innerHTML = categories.map(cat => `
+        <button type="button" onclick="filterExhibition('${cat}')"
+          class="news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${cat === activeNewsFilter ? 'bg-royalGold text-emeraldDeep font-semibold' : 'bg-emeraldDark/70 text-warmIvory/80 border border-royalGold/25 hover:border-royalGold'}">
+          ${cat}
+        </button>
+      `).join('');
+      renderExhibitionCards();
+
+      // 6. Scene 06: Admissions Tabs
+      const admButtons = document.getElementById('admissions-tab-buttons');
+      admButtons.innerHTML = SCHOOL_CONFIG.admissionsTabs.map(tab => `
+        <button type="button" onclick="selectAdmissionTab('${tab.id}')" id="adm-btn-${tab.id}"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${tab.id === activeAdmissionTabId ? 'bg-royalGold text-emeraldDeep border-royalGold font-semibold' : 'bg-emeraldDark/70 text-warmIvory/80 border-royalGold/25 hover:border-royalGold'}">
+          ${tab.label}
+        </button>
+      `).join('');
+      selectAdmissionTab(activeAdmissionTabId);
+
+      // 7. Quick Access Directory Grid
+      const quickGrid = document.getElementById('quick-access-grid');
+      quickGrid.innerHTML = `
+        <div class="editorial-glass rounded-2xl p-6">
+          <span class="text-[10px] uppercase tracking-widest text-royalGold">01 — Profil Institusi</span>
+          <h3 class="font-serif text-xl text-warmIvory mt-1 mb-3">Sejarah, Visi &amp; Falsafah</h3>
+          <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">Maklumat teras penubuhan, hala tuju pendidikan dan barisan pentadbiran maahad.</p>
+          <button type="button" onclick="setNavigationMode('immersive'); navigateToScene(1);" class="btn-outline-gold px-4 py-2 rounded-lg text-xs cursor-pointer">Buka Bahagian</button>
+        </div>
+        <div class="editorial-glass rounded-2xl p-6">
+          <span class="text-[10px] uppercase tracking-widest text-royalGold">02 — Kurikulum</span>
+          <h3 class="font-serif text-xl text-warmIvory mt-1 mb-3">6 Teras Pengajian</h3>
+          <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">Hafazan al-Quran, Tajwid &amp; Tilawah, Pengajian Islam, Bahasa Arab, Akademik &amp; Sahsiah.</p>
+          <button type="button" onclick="setNavigationMode('immersive'); navigateToScene(2);" class="btn-outline-gold px-4 py-2 rounded-lg text-xs cursor-pointer">Lihat Kurikulum</button>
+        </div>
+        <div class="editorial-glass rounded-2xl p-6">
+          <span class="text-[10px] uppercase tracking-widest text-royalGold">03 — Prasarana</span>
+          <h3 class="font-serif text-xl text-warmIvory mt-1 mb-3">Kemudahan &amp; Kehidupan</h3>
+          <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">Bilik darjah, asrama, surau, perpustakaan, dewan makan dan aktiviti kokurikulum.</p>
+          <button type="button" onclick="setNavigationMode('immersive'); navigateToScene(3);" class="btn-outline-gold px-4 py-2 rounded-lg text-xs cursor-pointer">Terokai Kemudahan</button>
+        </div>
+        <div class="editorial-glass rounded-2xl p-6">
+          <span class="text-[10px] uppercase tracking-widest text-royalGold">04 — Warta</span>
+          <h3 class="font-serif text-xl text-warmIvory mt-1 mb-3">Berita &amp; Pengumuman</h3>
+          <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">Pencapaian pelajar, program maahad dan pengumuman pentadbiran terkini.</p>
+          <button type="button" onclick="setNavigationMode('immersive'); navigateToScene(4);" class="btn-outline-gold px-4 py-2 rounded-lg text-xs cursor-pointer">Baca Warta</button>
+        </div>
+        <div class="editorial-glass rounded-2xl p-6 md:col-span-2 border-royalGold/60">
+          <span class="text-[10px] uppercase tracking-widest text-royalGold">05 — Pendaftaran Pelajar</span>
+          <h3 class="font-serif text-xl text-warmIvory mt-1 mb-3">Maklumat Kemasukan &amp; Borang Pertanyaan</h3>
+          <p class="text-xs text-warmIvory/80 leading-relaxed mb-4">Syarat kemasukan, dokumen diperlukan, tarikh pengambilan serta borang pertanyaan terus untuk ibu bapa.</p>
+          <button type="button" onclick="setNavigationMode('immersive'); navigateToScene(5);" class="btn-gold px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer">Ke Halaman Kemasukan</button>
+        </div>
+      `;
+
+      // Copyright year
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    }
+
+    function updateLibraryPanel(item) {
+      document.getElementById('lib-panel-badge').textContent = item.badge;
+      document.getElementById('lib-panel-title').textContent = item.label;
+      document.getElementById('lib-panel-content').innerHTML = item.content.map(p => `<p>${p}</p>`).join('');
+    }
+
+    function selectLibraryHotspot(id) {
+      const item = SCHOOL_CONFIG.aboutHotspots.find(h => h.id === id);
+      if (!item) return;
+      activeHotspotId = id;
+      libraryFocusOverride = { ...item.cameraTarget };
+
+      SCHOOL_CONFIG.aboutHotspots.forEach(h => {
+        const btn = document.getElementById(`topic-btn-${h.id}`);
+        if (!btn) return;
+        if (h.id === id) {
+          btn.className = "w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer bg-royalGold/20 border-royalGold text-warmIvory";
+        } else {
+          btn.className = "w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer bg-emeraldDark/60 border-warmIvory/15 text-warmIvory/80 hover:border-royalGold/60";
+        }
+      });
+
+      updateLibraryPanel(item);
+    }
+
+    function resetLibraryFocus() {
+      libraryFocusOverride = null;
+    }
+
+    function toggleCurriculumExpand(index) {
+      const detailEl = document.getElementById(`curr-detail-${index}`);
+      const labelEl = document.getElementById(`curr-btn-label-${index}`);
+      const isHidden = detailEl.classList.contains('hidden');
+      if (isHidden) {
+        detailEl.classList.remove('hidden');
+        labelEl.textContent = 'Tutup Perincian';
+      } else {
+        detailEl.classList.add('hidden');
+        labelEl.textContent = 'Lihat Perincian';
+      }
+    }
+
+    function selectJourneyStage(idx) {
+      activeStageIdx = idx;
+      SCHOOL_CONFIG.journeyStages.forEach((_, i) => {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (!btn) return;
+        if (i === idx) {
+          btn.className = "p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-royalGold text-emeraldDeep border-royalGold font-semibold";
+        } else {
+          btn.className = "p-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-emeraldDark/70 border-royalGold/25 text-warmIvory/85 hover:border-royalGold";
+        }
+      });
+      const stage = SCHOOL_CONFIG.journeyStages[idx];
+      document.getElementById('journey-stage-detail').innerHTML = `
+        <strong class="text-royalGold font-serif text-base block mb-1">${stage.step}: ${stage.title}</strong>
+        <span>${stage.description}</span>
+      `;
+    }
+
+    function filterExhibition(category) {
+      activeNewsFilter = category;
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        if (btn.textContent.trim() === category) {
+          btn.className = "news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer bg-royalGold text-emeraldDeep font-semibold";
+        } else {
+          btn.className = "news-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer bg-emeraldDark/70 text-warmIvory/80 border border-royalGold/25 hover:border-royalGold";
+        }
+      });
+      renderExhibitionCards();
+    }
+
+    function renderExhibitionCards() {
+      const filtered = activeNewsFilter === "Semua"
+        ? SCHOOL_CONFIG.exhibitionItems
+        : SCHOOL_CONFIG.exhibitionItems.filter(i => i.category === activeNewsFilter);
+
+      document.getElementById('news-exhibition-grid').innerHTML = filtered.map(item => `
+        <article class="rounded-2xl bg-emeraldDark/80 border border-royalGold/30 p-6 flex flex-col justify-between hover:border-royalGold transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-royalGold/15 text-royalGold border border-royalGold/30">${item.category}</span>
+              <span class="text-warmIvory/60">${item.date}</span>
+            </div>
+            <h3 class="font-serif text-xl text-warmIvory mb-2">${item.title}</h3>
+            <p class="text-xs text-warmIvory/80 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-warmIvory/10 text-[10px] uppercase tracking-widest text-royalGold/75">
+            Galeri Digital Maahad
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectAdmissionTab(tabId) {
+      activeAdmissionTabId = tabId;
+      SCHOOL_CONFIG.admissionsTabs.forEach(tab => {
+        const btn = document.getElementById(`adm-btn-${tab.id}`);
+        if (!btn) return;
+        if (tab.id === tabId) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-royalGold text-emeraldDeep border-royalGold font-semibold";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer bg-emeraldDark/70 text-warmIvory/80 border-royalGold/25 hover:border-royalGold";
+        }
+      });
+      const activeTab = SCHOOL_CONFIG.admissionsTabs.find(t => t.id === tabId);
+      if (activeTab) {
+        document.getElementById('admissions-tab-content').innerHTML = activeTab.content;
+      }
+    }
+
+    function openFacilityModal(facId) {
+      const fac = SCHOOL_CONFIG.facilities.find(f => f.id === facId);
+      if (!fac) return;
+      document.getElementById('modal-badge').textContent = fac.tag;
+      document.getElementById('modal-title').textContent = fac.title;
+      document.getElementById('modal-visual-box').classList.remove('hidden');
+      document.getElementById('modal-body').innerHTML = `
+        <p class="font-medium text-goldLight">${fac.short}</p>
+        <p>${fac.details}</p>
+        <p class="text-xs text-warmIvory/60 pt-2 border-t border-warmIvory/10">Nota: Reka bentuk 3D pada laman ini adalah visualisasi konsep seni bina dan tidak menggambarkan bangunan fizikal sebenar sebelum foto rasmi dimuat naik.</p>
+      `;
+      document.getElementById('editorial-modal').classList.remove('hidden');
+    }
+
+    function openPrivacyModal() {
+      document.getElementById('modal-badge').textContent = "Polisi & Privasi";
+      document.getElementById('modal-title').textContent = "Notis Privasi & Perlindungan Data";
+      document.getElementById('modal-visual-box').classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = `
+        <p>Maahad Tahfiz Alhashimi menghormati privasi setiap pengunjung, ibu bapa dan penjaga.</p>
+        <p>Sebarang maklumat peribadi yang dikemukakan melalui saluran pertanyaan rasmi kelak hanya akan digunakan bagi tujuan penyelarasan maklumat kemasukan dan komunikasi pentadbiran maahad.</p>
+        <p class="text-xs text-royalGold">Pada masa ini, borang pertanyaan di laman ini beroperasi dalam Mod Demonstrasi dan tidak menghantar atau menyimpan data ke mana-mana pelayan luaran.</p>
+      `;
+      document.getElementById('editorial-modal').classList.remove('hidden');
+    }
+
+    function handleWhatsAppConfigClick() {
+      if (SCHOOL_CONFIG.contact.whatsappNumber) {
+        const url = `https://wa.me/${SCHOOL_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(SCHOOL_CONFIG.contact.whatsappDefaultText)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        document.getElementById('modal-badge').textContent = "Konfigurasi Hubungan";
+        document.getElementById('modal-title').textContent = "Pautan WhatsApp Rasmi Belum Dikonfigurasi";
+        document.getElementById('modal-visual-box').classList.add('hidden');
+        document.getElementById('modal-body').innerHTML = `
+          <p>Nombor WhatsApp rasmi sekolah belum ditetapkan di dalam objek konfigurasi (<code>SCHOOL_CONFIG.contact.whatsappNumber</code>).</p>
+          <p>Pihak pentadbiran boleh memasukkan nombor rasmi maahad (contoh format: <code>601XXXXXXXX</code>) untuk mengaktifkan butang WhatsApp terus kepada pejabat kemasukan.</p>
+        `;
+        document.getElementById('editorial-modal').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      document.getElementById('editorial-modal').classList.add('hidden');
+    });
+
+    document.getElementById('editorial-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'editorial-modal') {
+        document.getElementById('editorial-modal').classList.add('hidden');
+      }
+    });
+
+    /**
+     * =========================================================================
+     * FRONTEND ENQUIRY FORM VALIDATION (HONEST DEMONSTRATION MODE)
+     * =========================================================================
+     */
+    document.getElementById('admissions-enquiry-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fields = [
+        { id: 'parentName', errId: 'err-parentName', check: v => v.trim().length >= 3, msg: 'Sila masukkan nama penuh ibu bapa atau penjaga (sekurang-kurangnya 3 aksara).' },
+        { id: 'studentName', errId: 'err-studentName', check: v => v.trim().length >= 3, msg: 'Sila masukkan nama penuh bakal pelajar.' },
+        { id: 'studentAge', errId: 'err-studentAge', check: v => { const n = Number(v); return !isNaN(n) && n >= 5 && n <= 25; }, msg: 'Sila masukkan umur yang sah (5 hingga 25 tahun).' },
+        { id: 'phone', errId: 'err-phone', check: v => /^[0-9+\-\s]{9,16}$/.test(v.trim()), msg: 'Sila masukkan format nombor telefon yang sah (contoh: 012-3456789).' },
+        { id: 'email', errId: 'err-email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Sila masukkan alamat e-mel yang sah.' },
+        { id: 'enquiryMessage', errId: 'err-enquiryMessage', check: v => v.trim().length >= 10, msg: 'Sila tulis pertanyaan anda sekurang-kurangnya 10 aksara.' }
+      ];
+
+      let isValid = true;
+      fields.forEach(f => {
+        const input = document.getElementById(f.id);
+        const errEl = document.getElementById(f.errId);
+        if (!f.check(input.value)) {
+          isValid = false;
+          errEl.textContent = f.msg;
+          errEl.classList.remove('hidden');
+          input.classList.add('border-rose-400');
+        } else {
+          errEl.classList.add('hidden');
+          input.classList.remove('border-rose-400');
+        }
+      });
+
+      const feedbackBox = document.getElementById('form-feedback-box');
+      if (!isValid) {
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.innerHTML = `<strong class="text-rose-300">Pengesahan Borang:</strong> Sila lengkapkan medan yang bertanda merah dengan maklumat yang sah.`;
+        return;
+      }
+
+      const parentName = document.getElementById('parentName').value.trim();
+      const studentName = document.getElementById('studentName').value.trim();
+      feedbackBox.classList.remove('hidden');
+      feedbackBox.innerHTML = `
+        <strong class="text-royalGold block mb-1">✓ Pengesahan Paparan Berjaya (Mod Demonstrasi)</strong>
+        Terima kasih, <strong>${parentName}</strong>. Maklumat pertanyaan bagi bakal pelajar <strong>${studentName}</strong> telah disahkan pada peringkat antara muka.<br/>
+        <span class="text-warmIvory/70 mt-1 block">Nota Penting: Tiada penghantaran ke pelayan sekolah dilakukan kerana sistem ini sedang berada dalam Mod Demonstrasi sehingga saluran penghantaran rasmi diaktifkan.</span>
+      `;
+    });
+
+    /**
+     * =========================================================================
+     * NAVIGATION MODES (IMMERSIVE TOUR vs QUICK ACCESS) & SCENE JUMPING
+     * =========================================================================
+     */
+    const SCENE_IDS = ['scene-01', 'scene-02', 'scene-03', 'scene-04', 'scene-05', 'scene-06'];
+    const SCENE_NAMES = [
+      '01 / 06 · Pintu Gerbang Utama',
+      '02 / 06 · Rumah Ilmu & Perpustakaan',
+      '03 / 06 · Halaqah & Perjalanan al-Quran',
+      '04 / 06 · Kehidupan Maahad',
+      '05 / 06 · Galeri Pencapaian & Warta',
+      '06 / 06 · Gerbang Kemasukan'
+    ];
+
+    function setNavigationMode(mode) {
+      const quickPortal = document.getElementById('quick-access-portal');
+      const immBtn = document.getElementById('mode-immersive-btn');
+      const quickBtn = document.getElementById('mode-quick-btn');
+
+      if (mode === 'quick') {
+        quickPortal.classList.remove('hidden');
+        quickBtn.className = 'px-2.5 py-1 rounded-lg bg-royalGold text-emeraldDeep font-semibold transition-all cursor-pointer';
+        immBtn.className = 'px-2.5 py-1 rounded-lg text-warmIvory/80 hover:text-warmIvory transition-all cursor-pointer';
+      } else {
+        quickPortal.classList.add('hidden');
+        immBtn.className = 'px-2.5 py-1 rounded-lg bg-royalGold text-emeraldDeep font-semibold transition-all cursor-pointer';
+        quickBtn.className = 'px-2.5 py-1 rounded-lg text-warmIvory/80 hover:text-warmIvory transition-all cursor-pointer';
+      }
+    }
+
+    document.getElementById('mode-immersive-btn').addEventListener('click', () => setNavigationMode('immersive'));
+    document.getElementById('mode-quick-btn').addEventListener('click', () => setNavigationMode('quick'));
+
+    function navigateToScene(sceneIndex, focusAnchor = null) {
+      setNavigationMode('immersive');
+      libraryFocusOverride = null;
+      const targetEl = document.getElementById(SCENE_IDS[sceneIndex]);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (focusAnchor === 'contact') {
+          setTimeout(() => {
+            const formEl = document.getElementById('enquiry-form-anchor');
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 650);
+        }
+      }
+      // Close mobile drawer if open
+      document.getElementById('mobile-nav-drawer').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-scene'), 10);
+        const focus = btn.getAttribute('data-focus') || null;
+        navigateToScene(idx, focus);
+      });
+    });
+
+    document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      this.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    /**
+     * =========================================================================
+     * AMBIENT PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL AUDIO DEPENDENCIES)
+     * =========================================================================
+     */
+    let audioCtx = null;
+    let isAudioPlaying = false;
+    let masterGain = null;
+
+    function toggleAmbientAudio() {
+      const iconOff = document.getElementById('icon-audio-off');
+      const iconOn = document.getElementById('icon-audio-on');
+
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Warm, serene harmonic chord (D major / Hijaz-inspired peaceful fifths)
+        const freqs = [146.83, 220.00, 293.66, 369.99]; // D3, A3, D4, F#4
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          oscGain.gain.setValueAtTime(0.035 / (i + 1), audioCtx.currentTime);
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+        });
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      isAudioPlaying = !isAudioPlaying;
+      if (isAudioPlaying) {
+        masterGain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 1.2);
+        iconOff.classList.add('hidden');
+        iconOn.classList.remove('hidden');
+      } else {
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('toggle-audio-btn').addEventListener('click', toggleAmbientAudio);
+
+    /**
+     * =========================================================================
+     * FULLSCREEN TOGGLE
+     * =========================================================================
+     */
+    document.getElementById('toggle-fullscreen-btn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    /**
+     * =========================================================================
+     * THREE.JS PROCEDURAL 3D ISLAMIC ARCHITECTURAL WORLD ENGINE
+     * =========================================================================
+     */
+    let scene, camera, renderer;
+    let sunLight, hemiLight, ambientLight;
+    let lanternLights = [];
+    let dustParticles, waterMesh;
+    let isNightMode = false;
+    let isFreeLook = false;
+    let freeLookYaw = 0;
+    let freeLookPitch = 0;
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let mouseParallax = { x: 0, y: 0 };
+    let targetMouseParallax = { x: 0, y: 0 };
+    let scrollProgress = 0;
+    let smoothedScrollProgress = 0;
+    let webglSupported = false;
+
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function detectWebGL() {
+      try {
+        const canvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function initThreeJSWorld() {
+      if (typeof THREE === 'undefined' || !detectWebGL()) {
+        document.getElementById('webgl-fallback-banner').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const container = document.getElementById('webgl-container');
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x13332A);
+        scene.fog = new THREE.FogExp2(0x13332A, 0.0115);
+
+        camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 320);
+        camera.position.set(0, 3.4, 38);
+
+        renderer = new THREE.WebGLRenderer({
+          antialias: !isMobile,
+          powerPreference: 'high-performance',
+          alpha: false
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+        renderer.shadowMap.enabled = !isMobile;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        container.appendChild(renderer.domElement);
+
+        webglSupported = true;
+
+        // ---------------------------------------------------------------------
+        // SHARED ARCHITECTURAL MATERIALS (PALETTE: EMERALD, GOLD, IVORY, WALNUT)
+        // ---------------------------------------------------------------------
+        const matIvoryStone = new THREE.MeshStandardMaterial({
+          color: 0xF5F1E6,
+          roughness: 0.55,
+          metalness: 0.08
+        });
+
+        const matEmeraldMarble = new THREE.MeshStandardMaterial({
+          color: 0x102D25,
+          roughness: 0.28,
+          metalness: 0.25
+        });
+
+        const matRoyalGold = new THREE.MeshStandardMaterial({
+          color: 0xC6A568,
+          roughness: 0.28,
+          metalness: 0.85,
+          emissive: 0x3A2A10,
+          emissiveIntensity: 0.25
+        });
+
+        const matWalnutWood = new THREE.MeshStandardMaterial({
+          color: 0x745238,
+          roughness: 0.62,
+          metalness: 0.1
+        });
+
+        const matLanternGlow = new THREE.MeshStandardMaterial({
+          color: 0xFFE6A3,
+          emissive: 0xE8A838,
+          emissiveIntensity: 1.6,
+          roughness: 0.2
+        });
+
+        const matFoliage = new THREE.MeshStandardMaterial({
+          color: 0x1E4D3B,
+          roughness: 0.78
+        });
+
+        // ---------------------------------------------------------------------
+        // LIGHTING SETUP (WARM MORNING SUN + GOLDEN INTERIOR LANTERNS)
+        // ---------------------------------------------------------------------
+        hemiLight = new THREE.HemisphereLight(0xFFF6E0, 0x102D25, 0.85);
+        scene.add(hemiLight);
+
+        sunLight = new THREE.DirectionalLight(0xFFE6B8, 1.65);
+        sunLight.position.set(28, 45, 35);
+        if (!isMobile) {
+          sunLight.castShadow = true;
+          sunLight.shadow.mapSize.width = 1024;
+          sunLight.shadow.mapSize.height = 1024;
+          sunLight.shadow.camera.near = 5;
+          sunLight.shadow.camera.far = 160;
+          const d = 45;
+          sunLight.shadow.camera.left = -d;
+          sunLight.shadow.camera.right = d;
+          sunLight.shadow.camera.top = d;
+          sunLight.shadow.camera.bottom = -d;
+        }
+        scene.add(sunLight);
+
+        // Continuous Architectural Floor Promenade (Z from +50 to -250)
+        const floorGeo = new THREE.PlaneGeometry(64, 310);
+        const floorMesh = new THREE.Mesh(floorGeo, matIvoryStone);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.set(0, 0, -100);
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        // Central Emerald & Gold Carpet / Axis Runner
+        const runnerGeo = new THREE.PlaneGeometry(6.5, 290);
+        const runnerMesh = new THREE.Mesh(runnerGeo, matEmeraldMarble);
+        runnerMesh.rotation.x = -Math.PI / 2;
+        runnerMesh.position.set(0, 0.02, -95);
+        runnerMesh.receiveShadow = true;
+        scene.add(runnerMesh);
+
+        // Gold Border Strips along Runner
+        [-3.3, 3.3].forEach(xPos => {
+          const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 290), matRoyalGold);
+          strip.rotation.x = -Math.PI / 2;
+          strip.position.set(xPos, 0.03, -95);
+          scene.add(strip);
+        });
+
+        // ---------------------------------------------------------------------
+        // HELPER: CREATE ISLAMIC POINTED ARCHWAY PORTAL
+        // ---------------------------------------------------------------------
+        function createIslamicArchway(zPos, width = 10, height = 9, withGoldFrame = true) {
+          const group = new THREE.Group();
+          group.position.set(0, 0, zPos);
+
+          const pillarW = 1.3;
+          const pillarGeo = new THREE.BoxGeometry(pillarW, height, 1.6);
+
+          const leftPillar = new THREE.Mesh(pillarGeo, matIvoryStone);
+          leftPillar.position.set(-width / 2, height / 2, 0);
+          leftPillar.castShadow = true;
+          leftPillar.receiveShadow = true;
+          group.add(leftPillar);
+
+          const rightPillar = new THREE.Mesh(pillarGeo, matIvoryStone);
+          rightPillar.position.set(width / 2, height / 2, 0);
+          rightPillar.castShadow = true;
+          rightPillar.receiveShadow = true;
+          group.add(rightPillar);
+
+          // Upper Lintel & Crown
+          const lintel = new THREE.Mesh(new THREE.BoxGeometry(width + pillarW, 2.2, 1.8), matIvoryStone);
+          lintel.position.set(0, height + 0.6, 0);
+          lintel.castShadow = true;
+          group.add(lintel);
+
+          // Pointed Islamic Arch Curves (Two intersecting torus segments)
+          const archRadius = width * 0.52;
+          const archGeo = new THREE.TorusGeometry(archRadius, 0.35, 10, 28, Math.PI * 0.68);
+          const archLeft = new THREE.Mesh(archGeo, withGoldFrame ? matRoyalGold : matIvoryStone);
+          archLeft.position.set(-width * 0.14, height - 1.2, 0);
+          archLeft.rotation.z = 0.25;
+          group.add(archLeft);
+
+          const archRight = new THREE.Mesh(archGeo, withGoldFrame ? matRoyalGold : matIvoryStone);
+          archRight.position.set(width * 0.14, height - 1.2, 0);
+          archRight.rotation.y = Math.PI;
+          archRight.rotation.z = 0.25;
+          group.add(archRight);
+
+          // Gold Base Plinths & Capitals
+          if (withGoldFrame) {
+            [-width / 2, width / 2].forEach(x => {
+              const base = new THREE.Mesh(new THREE.BoxGeometry(pillarW + 0.35, 0.7, 1.9), matRoyalGold);
+              base.position.set(x, 0.35, 0);
+              group.add(base);
+
+              const cap = new THREE.Mesh(new THREE.BoxGeometry(pillarW + 0.35, 0.5, 1.9), matRoyalGold);
+              cap.position.set(x, height - 0.25, 0);
+              group.add(cap);
+            });
+
+            // Crown Finial Star
+            const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), matRoyalGold);
+            star.position.set(0, height + 2.3, 0);
+            group.add(star);
+          }
+
+          scene.add(group);
+          return group;
+        }
+
+        // ---------------------------------------------------------------------
+        // HELPER: HANGING BRASS FANOOS LANTERN
+        // ---------------------------------------------------------------------
+        function createHangingLantern(x, y, z, addPointLight = false) {
+          const lanternGroup = new THREE.Group();
+          lanternGroup.position.set(x, y, z);
+
+          const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), matRoyalGold);
+          chain.position.y = 1.1;
+          lanternGroup.add(chain);
+
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.22, 0.75, 8), matLanternGlow);
+          lanternGroup.add(body);
+
+          const capTop = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.35, 8), matRoyalGold);
+          capTop.position.y = 0.52;
+          lanternGroup.add(capTop);
+
+          const capBot = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.28, 8), matRoyalGold);
+          capBot.rotation.x = Math.PI;
+          capBot.position.y = -0.5;
+          lanternGroup.add(capBot);
+
+          if (addPointLight && !isMobile) {
+            const pLight = new THREE.PointLight(0xFFBE55, 1.25, 18, 1.6);
+            pLight.position.set(0, -0.2, 0);
+            lanternGroup.add(pLight);
+            lanternLights.push(pLight);
+          }
+
+          scene.add(lanternGroup);
+          return lanternGroup;
+        }
+
+        // ---------------------------------------------------------------------
+        // SCENE 01: THE GRAND ENTRANCE (Z: +35 to +8)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(10, 11, 9.5, true);
+        createIslamicArchway(4, 9.5, 8.5, true);
+
+        // Reflective Courtyard Water Pool in Front of Entrance
+        const poolBorder = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.35, 12), matIvoryStone);
+        poolBorder.position.set(0, 0.17, 23);
+        scene.add(poolBorder);
+
+        const waterGeo = new THREE.PlaneGeometry(4.8, 11.2, 16, 24);
+        const waterMat = new THREE.MeshStandardMaterial({
+          color: 0x174B40,
+          roughness: 0.12,
+          metalness: 0.75
+        });
+        waterMesh = new THREE.Mesh(waterGeo, waterMat);
+        waterMesh.rotation.x = -Math.PI / 2;
+        waterMesh.position.set(0, 0.36, 23);
+        scene.add(waterMesh);
+
+        // Flanking Courtyard Columns & Stylized Cypress Trees
+        for (let z = 14; z <= 32; z += 6) {
+          [-7.5, 7.5].forEach(x => {
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 6.5, 12), matIvoryStone);
+            col.position.set(x, 3.25, z);
+            col.castShadow = true;
+            scene.add(col);
+
+            const colCap = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.45, 0.5, 12), matRoyalGold);
+            colCap.position.set(x, 6.6, z);
+            scene.add(colCap);
+          });
+
+          // Courtyard Cypress Trees
+          [-11.5, 11.5].forEach(x => {
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 1.6, 8), matWalnutWood);
+            trunk.position.set(x, 0.8, z);
+            scene.add(trunk);
+
+            const crown = new THREE.Mesh(new THREE.ConeGeometry(1.15, 4.8, 10), matFoliage);
+            crown.position.set(x, 3.8, z);
+            crown.castShadow = true;
+            scene.add(crown);
+          });
+        }
+
+        // ---------------------------------------------------------------------
+        // SCENE 02: THE HOUSE OF KNOWLEDGE — ISLAMIC LIBRARY (Z: -12 to -52)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(-14, 12, 10, true);
+        createIslamicArchway(-32, 12, 10, true);
+        createIslamicArchway(-50, 12, 10, true);
+
+        // Tall Walnut Wooden Bookshelves along Left & Right Walls
+        const bookColors = [0x102D25, 0x745238, 0x8C2D19, 0x1E3A5F, 0xC6A568];
+        for (let z = -18; z >= -46; z -= 5.5) {
+          [-6.8, 6.8].forEach(x => {
+            // Bookshelf Cabinet
+            const shelfFrame = new THREE.Mesh(new THREE.BoxGeometry(1.2, 7.6, 4.4), matWalnutWood);
+            shelfFrame.position.set(x, 3.8, z);
+            shelfFrame.castShadow = true;
+            shelfFrame.receiveShadow = true;
+            scene.add(shelfFrame);
+
+            // Gold Trim on Bookshelf
+            const shelfCrown = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.35, 4.6), matRoyalGold);
+            shelfCrown.position.set(x, 7.7, z);
+            scene.add(shelfCrown);
+
+            // Procedural Rows of Books
+            for (let row = 1.2; row <= 6.5; row += 1.3) {
+              const bookRow = new THREE.Mesh(
+                new THREE.BoxGeometry(0.95, 0.85, 3.9),
+                new THREE.MeshStandardMaterial({
+                  color: bookColors[Math.abs(Math.round(z + row)) % bookColors.length],
+                  roughness: 0.65
+                })
+              );
+              bookRow.position.set(x + (x < 0 ? 0.22 : -0.22), row, z);
+              scene.add(bookRow);
+            }
+          });
+        }
+
+        // Central Illuminated Astrolabe / Knowledge Monument in Library
+        const astrolabePedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, 1.4, 8), matEmeraldMarble);
+        astrolabePedestal.position.set(0, 0.7, -34);
+        scene.add(astrolabePedestal);
+
+        const astrolabeRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.07, 10, 32), matRoyalGold);
+        astrolabeRing1.position.set(0, 2.8, -34);
+        scene.add(astrolabeRing1);
+
+        const astrolabeRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.06, 10, 32), matRoyalGold);
+        astrolabeRing2.position.set(0, 2.8, -34);
+        astrolabeRing2.rotation.y = Math.PI / 2;
+        scene.add(astrolabeRing2);
+
+        // Hanging Golden Lanterns in Library
+        createHangingLantern(-3.2, 7.5, -22, true);
+        createHangingLantern(3.2, 7.5, -22, false);
+        createHangingLantern(0, 8.2, -34, true);
+        createHangingLantern(-3.2, 7.5, -44, false);
+        createHangingLantern(3.2, 7.5, -44, true);
+
+        // ---------------------------------------------------------------------
+        // SCENE 03: THE QURANIC JOURNEY — HALAQAH SANCTUARY (Z: -58 to -105)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(-60, 12, 9.5, true);
+        createIslamicArchway(-95, 11, 9.0, true);
+
+        // Semicircular Arrangement of Wooden Rehal (Quran Reading Stands)
+        const rehalCount = 9;
+        const circleRadius = 7.5;
+        const circleCenterZ = -80;
+
+        for (let i = 0; i < rehalCount; i++) {
+          const angle = Math.PI * 0.15 + (i / (rehalCount - 1)) * (Math.PI * 0.7);
+          const rx = Math.cos(angle) * circleRadius;
+          const rz = circleCenterZ - Math.sin(angle) * circleRadius;
+
+          const rehalGroup = new THREE.Group();
+          rehalGroup.position.set(rx, 0, rz);
+          rehalGroup.lookAt(0, 0, circleCenterZ + 4);
+
+          // X-frame wooden legs
+          const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 0.65), matWalnutWood);
+          leg1.position.set(0, 0.55, 0);
+          leg1.rotation.x = 0.55;
+          rehalGroup.add(leg1);
+
+          const leg2 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 0.65), matWalnutWood);
+          leg2.position.set(0, 0.55, 0);
+          leg2.rotation.x = -0.55;
+          rehalGroup.add(leg2);
+
+          // Open Manuscript Pages (Warm Ivory with Gold Border)
+          const pageLeft = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.55), matIvoryStone);
+          pageLeft.position.set(-0.21, 0.78, 0);
+          pageLeft.rotation.z = 0.22;
+          rehalGroup.add(pageLeft);
+
+          const pageRight = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.55), matIvoryStone);
+          pageRight.position.set(0.21, 0.78, 0);
+          pageRight.rotation.z = -0.22;
+          rehalGroup.add(pageRight);
+
+          scene.add(rehalGroup);
+        }
+
+        createHangingLantern(0, 8.0, -80, true);
+
+        // ---------------------------------------------------------------------
+        // SCENE 04: CAMPUS LIFE — CLOISTER COURTYARD (Z: -110 to -150)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(-112, 12, 9.5, true);
+
+        // Central Octagonal Courtyard Fountain
+        const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 0.75, 8), matIvoryStone);
+        fountainBase.position.set(0, 0.38, -130);
+        scene.add(fountainBase);
+
+        const fountainWater = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 0.8, 8), waterMat);
+        fountainWater.position.set(0, 0.41, -130);
+        scene.add(fountainWater);
+
+        const fountainSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.65, 2.2, 8), matRoyalGold);
+        fountainSpire.position.set(0, 1.3, -130);
+        scene.add(fountainSpire);
+
+        // Side Cloister Pavilions
+        [-10, 10].forEach(x => {
+          for (let z = -118; z >= -142; z -= 8) {
+            const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 5.5, 10), matIvoryStone);
+            pCol.position.set(x, 2.75, z);
+            scene.add(pCol);
+          }
+        });
+
+        // ---------------------------------------------------------------------
+        // SCENE 05: MUSEUM EXHIBITION COLONNADE (Z: -155 to -188)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(-156, 11, 9.0, true);
+        for (let z = -164; z >= -184; z -= 10) {
+          [-5.2, 5.2].forEach(x => {
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), matEmeraldMarble);
+            plinth.position.set(x, 1.3, z);
+            scene.add(plinth);
+
+            const goldFrame = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.2, 1.6), matRoyalGold);
+            goldFrame.position.set(x, 3.8, z);
+            scene.add(goldFrame);
+          });
+        }
+
+        // ---------------------------------------------------------------------
+        // SCENE 06: FINAL GOLDEN PORTAL TO PARADISE GARDEN (Z: -195 to -235)
+        // ---------------------------------------------------------------------
+        createIslamicArchway(-198, 12.5, 10.5, true);
+
+        // Sunlit Garden Beyond the Portal
+        const gardenLawn = new THREE.Mesh(new THREE.PlaneGeometry(54, 48), matFoliage);
+        gardenLawn.rotation.x = -Math.PI / 2;
+        gardenLawn.position.set(0, 0.04, -224);
+        scene.add(gardenLawn);
+
+        // Garden Trees & Golden Pavilion
+        for (let i = 0; i < 10; i++) {
+          const gx = (i % 2 === 0 ? -1 : 1) * (6 + (i % 3) * 4.5);
+          const gz = -208 - i * 3.2;
+          const gTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 1.8, 8), matWalnutWood);
+          gTrunk.position.set(gx, 0.9, gz);
+          scene.add(gTrunk);
+
+          const gLeaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 1), matFoliage);
+          gLeaves.position.set(gx, 2.8, gz);
+          scene.add(gLeaves);
+        }
+
+        createHangingLantern(0, 8.6, -198, true);
+
+        // ---------------------------------------------------------------------
+        // FLOATING GOLDEN DUST PARTICLES (ATMOSPHERIC DEPTH)
+        // ---------------------------------------------------------------------
+        const particleCount = isMobile ? 220 : 650;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          pPositions[i * 3] = (Math.random() - 0.5) * 32;
+          pPositions[i * 3 + 1] = 0.5 + Math.random() * 9.5;
+          pPositions[i * 3 + 2] = 35 - Math.random() * 270;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0xDFC38D,
+          size: isMobile ? 0.14 : 0.11,
+          transparent: true,
+          opacity: 0.65
+        });
+        dustParticles = new THREE.Points(pGeo, pMat);
+        scene.add(dustParticles);
+
+        // ---------------------------------------------------------------------
+        // PROJECTED 3D HOTSPOT MARKERS FOR SCENE 02 (LIBRARY)
+        // ---------------------------------------------------------------------
+        createProjectedHotspotMarkers();
+
+        // Event Listeners for Resize, Mouse Parallax & Free-Look
+        window.addEventListener('resize', onWindowResize);
+        window.addEventListener('mousemove', onMouseMove);
+        renderer.domElement.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mouseup', onPointerUp);
+        renderer.domElement.addEventListener('touchstart', onTouchStart, { passive: true });
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
+        window.addEventListener('touchend', onPointerUp);
+
+      } catch (err) {
+        console.warn('3D Initialization fallback triggered:', err);
+        document.getElementById('webgl-fallback-banner').classList.remove('hidden');
+      }
+    }
+
+    function createProjectedHotspotMarkers() {
+      const layer = document.getElementById('hotspots-layer');
+      layer.innerHTML = SCHOOL_CONFIG.aboutHotspots.map(hs => `
+        <button type="button" id="hs-marker-${hs.id}" onclick="selectLibraryHotspot('${hs.id}')"
+          class="hidden absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto group flex items-center gap-2 cursor-pointer focus:outline-none">
+          <span class="relative w-5 h-5 rounded-full bg-royalGold border-2 border-emeraldDeep shadow-lg hotspot-ring flex items-center justify-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldDeep"></span>
+          </span>
+          <span class="px-3 py-1 rounded-full bg-emeraldDark/90 border border-royalGold/60 text-[11px] font-medium text-warmIvory whitespace-nowrap shadow-xl group-hover:bg-royalGold group-hover:text-emeraldDeep transition-colors">
+            ${hs.label}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function updateProjectedHotspots() {
+      if (!webglSupported || !camera) return;
+      // Show library 3D hotspots only when camera is near Scene 02 (Z between 2 and -52)
+      const inLibraryZone = camera.position.z < 2 && camera.position.z > -54;
+
+      SCHOOL_CONFIG.aboutHotspots.forEach(hs => {
+        const el = document.getElementById(`hs-marker-${hs.id}`);
+        if (!el) return;
+
+        if (!inLibraryZone) {
+          el.classList.add('hidden');
+          return;
+        }
+
+        const vec = new THREE.Vector3(hs.pos3D.x, hs.pos3D.y, hs.pos3D.z);
+        vec.project(camera);
+
+        // Check if in front of camera
+        if (vec.z > 1) {
+          el.classList.add('hidden');
+          return;
+        }
+
+        const x = (vec.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-vec.y * 0.5 + 0.5) * window.innerHeight;
+
+        if (x < 20 || x > window.innerWidth - 20 || y < 70 || y > window.innerHeight - 70) {
+          el.classList.add('hidden');
+        } else {
+          el.classList.remove('hidden');
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+        }
+      });
+    }
+
+    // Day / Night Lighting Toggle
+    document.getElementById('toggle-lighting-btn').addEventListener('click', () => {
+      isNightMode = !isNightMode;
+      const sunIcon = document.getElementById('icon-sun');
+      const moonIcon = document.getElementById('icon-moon');
+      const label = document.getElementById('lighting-label');
+
+      if (isNightMode) {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        label.textContent = 'Malam';
+        if (webglSupported) {
+          scene.background.setHex(0x0B1522);
+          scene.fog.color.setHex(0x0B1522);
+          sunLight.color.setHex(0x88A8D8);
+          sunLight.intensity = 0.55;
+          hemiLight.intensity = 0.45;
+          lanternLights.forEach(l => { l.intensity = 2.4; });
+        }
+      } else {
+        moonIcon.classList.add('hidden');
+        sunIcon.classList.remove('hidden');
+        label.textContent = 'Pagi';
+        if (webglSupported) {
+          scene.background.setHex(0x13332A);
+          scene.fog.color.setHex(0x13332A);
+          sunLight.color.setHex(0xFFE6B8);
+          sunLight.intensity = 1.65;
+          hemiLight.intensity = 0.85;
+          lanternLights.forEach(l => { l.intensity = 1.25; });
+        }
+      }
+    });
+
+    // Free-Look 360 Mode Toggle
+    document.getElementById('toggle-freelook-btn').addEventListener('click', function() {
+      isFreeLook = !isFreeLook;
+      if (isFreeLook) {
+        this.classList.add('bg-royalGold', 'text-emeraldDeep');
+        this.classList.remove('text-warmIvory');
+      } else {
+        this.classList.remove('bg-royalGold', 'text-emeraldDeep');
+        this.classList.add('text-warmIvory');
+        freeLookYaw = 0;
+        freeLookPitch = 0;
+      }
+    });
+
+    // Reset Camera Button
+    document.getElementById('reset-camera-btn').addEventListener('click', () => {
+      isFreeLook = false;
+      freeLookYaw = 0;
+      freeLookPitch = 0;
+      libraryFocusOverride = null;
+      const flBtn = document.getElementById('toggle-freelook-btn');
+      flBtn.classList.remove('bg-royalGold', 'text-emeraldDeep');
+      flBtn.classList.add('text-warmIvory');
+    });
+
+    function onWindowResize() {
+      if (!camera || !renderer) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function onMouseMove(e) {
+      if (!isMobile) {
+        targetMouseParallax.x = ((e.clientX / window.innerWidth) - 0.5) * 2;
+        targetMouseParallax.y = ((e.clientY / window.innerHeight) - 0.5) * 2;
+      }
+      if (isFreeLook && isDragging) {
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        freeLookYaw -= dx * 0.004;
+        freeLookPitch = Math.max(-0.55, Math.min(0.55, freeLookPitch - dy * 0.004));
+        prevPointer = { x: e.clientX, y: e.clientY };
+      }
+    }
+
+    function onPointerDown(e) {
+      if (isFreeLook) {
+        isDragging = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+      }
+    }
+
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    function onTouchStart(e) {
+      if (isFreeLook && e.touches.length === 1) {
+        isDragging = true;
+        prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    }
+
+    function onTouchMove(e) {
+      if (isFreeLook && isDragging && e.touches.length === 1) {
+        const dx = e.touches[0].clientX - prevPointer.x;
+        const dy = e.touches[0].clientY - prevPointer.y;
+        freeLookYaw -= dx * 0.005;
+        freeLookPitch = Math.max(-0.55, Math.min(0.55, freeLookPitch - dy * 0.005));
+        prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    }
+
+    /**
+     * =========================================================================
+     * SCROLL TRACKING & ACTIVE SCENE INDICATOR
+     * =========================================================================
+     */
+    function updateScrollState() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress = docHeight > 0 ? Math.max(0, Math.min(1, window.scrollY / docHeight)) : 0;
+
+      // Update top gold progress bar
+      document.getElementById('top-scroll-progress').style.width = `${(scrollProgress * 100).toFixed(1)}%`;
+
+      // Determine active scene index (0..5)
+      let sceneIdx = 0;
+      if (scrollProgress >= 0.85) sceneIdx = 5;
+      else if (scrollProgress >= 0.72) sceneIdx = 4;
+      else if (scrollProgress >= 0.58) sceneIdx = 3;
+      else if (scrollProgress >= 0.38) sceneIdx = 2;
+      else if (scrollProgress >= 0.14) sceneIdx = 1;
+
+      document.getElementById('scene-index-badge').textContent = `0${sceneIdx + 1} / 06`;
+      document.getElementById('scene-title-badge').textContent = SCENE_NAMES[sceneIdx].split('· ')[1];
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const linkScene = parseInt(link.getAttribute('data-scene'), 10);
+        if (linkScene === sceneIdx && !link.getAttribute('data-focus')) {
+          link.classList.add('text-royalGold');
+          link.classList.remove('text-warmIvory/80');
+        } else if (!link.getAttribute('data-focus')) {
+          link.classList.remove('text-royalGold');
+          link.classList.add('text-warmIvory/80');
+        }
+      });
+
+      // Clear library hotspot camera override if user scrolls away from Scene 02
+      if (sceneIdx !== 1) {
+        libraryFocusOverride = null;
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+
+    /**
+     * =========================================================================
+     * MAIN ANIMATION LOOP (CINEMATIC CAMERA SPLINE INTERPOLATION)
+     * =========================================================================
+     */
+    const clock = typeof THREE !== 'undefined' ? new THREE.Clock() : null;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!webglSupported || !renderer || !scene || !camera) return;
+
+      const elapsed = clock ? clock.getElapsedTime() : 0;
+
+      // Smooth scroll interpolation
+      const lerpFactor = prefersReducedMotion ? 0.35 : 0.065;
+      smoothedScrollProgress += (scrollProgress - smoothedScrollProgress) * lerpFactor;
+
+      // Smooth mouse parallax
+      mouseParallax.x += (targetMouseParallax.x - mouseParallax.x) * 0.06;
+      mouseParallax.y += (targetMouseParallax.y - mouseParallax.y) * 0.06;
+
+      // Calculate Camera Path along Z (+38 at 0% -> -214 at 100%)
+      let targetX = Math.sin(smoothedScrollProgress * Math.PI * 3) * 1.4 + (isFreeLook ? 0 : mouseParallax.x * 0.85);
+      let targetY = 3.2 + Math.sin(smoothedScrollProgress * Math.PI * 2) * 0.35 - (isFreeLook ? 0 : mouseParallax.y * 0.45);
+      let targetZ = 38 - smoothedScrollProgress * 252;
+
+      // If user clicked a specific hotspot in the Library (Scene 02), smoothly glide toward it
+      if (libraryFocusOverride) {
+        targetX = libraryFocusOverride.x;
+        targetY = libraryFocusOverride.y;
+        targetZ = libraryFocusOverride.z;
+      }
+
+      camera.position.x += (targetX - camera.position.x) * 0.08;
+      camera.position.y += (targetY - camera.position.y) * 0.08;
+      camera.position.z += (targetZ - camera.position.z) * 0.08;
+
+      // Camera LookAt Target
+      if (isFreeLook) {
+        const lookDist = 15;
+        const lx = camera.position.x + Math.sin(freeLookYaw) * Math.cos(freeLookPitch) * lookDist;
+        const ly = camera.position.y + Math.sin(freeLookPitch) * lookDist;
+        const lz = camera.position.z - Math.cos(freeLookYaw) * Math.cos(freeLookPitch) * lookDist;
+        camera.lookAt(lx, ly, lz);
+      } else {
+        const lookAheadZ = camera.position.z - 16;
+        const lookAheadX = (libraryFocusOverride ? libraryFocusOverride.x * 1.35 : mouseParallax.x * 1.6);
+        const lookAheadY = 2.7 - mouseParallax.y * 0.8;
+        camera.lookAt(lookAheadX, lookAheadY, lookAheadZ);
+      }
+
+      // Gentle Dust Particle Drift
+      if (dustParticles && !prefersReducedMotion) {
+        dustParticles.rotation.y = elapsed * 0.015;
+        dustParticles.position.y = Math.sin(elapsed * 0.4) * 0.25;
+      }
+
+      // Subtle Water Shimmer
+      if (waterMesh && !prefersReducedMotion) {
+        waterMesh.position.y = 0.36 + Math.sin(elapsed * 1.8) * 0.012;
+      }
+
+      updateProjectedHotspots();
+      renderer.render(scene, camera);
+    }
+
+    /**
+     * =========================================================================
+     * CINEMATIC PRELOADER & WINDOW ONLOAD INITIALIZATION
+     * =========================================================================
+     */
+    function dismissPreloader() {
+      const preloader = document.getElementById('preloader');
+      if (!preloader || preloader.dataset.dismissed === 'true') return;
+      preloader.dataset.dismissed = 'true';
+      preloader.style.opacity = '0';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 700);
+    }
+
+    document.getElementById('skip-preloader-btn').addEventListener('click', dismissPreloader);
+
+    window.onload = function() {
+      renderDynamicSections();
+      initThreeJSWorld();
+      updateScrollState();
+      animate();
+
+      // Smooth 1.6 second loading bar progression
+      let progress = 0;
+      const bar = document.getElementById('preloader-bar');
+      const txt = document.getElementById('preloader-text');
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 14;
+        if (progress >= 100) {
+          progress = 100;
+          bar.style.width = '100%';
+          txt.textContent = 'Sedia · 100%';
+          clearInterval(interval);
+          setTimeout(dismissPreloader, 300);
+        } else {
+          bar.style.width = `${progress}%`;
+          txt.textContent = `Menyediakan Persekitaran 3D... ${progress}%`;
+        }
+      }, 180);
+    };
+  </script>
+</body>
+</html>
