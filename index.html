@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Maahad Tahfiz Alhashimi | معهد تحفيظ الهاشمي — The House of Quranic Knowledge</title>
-  <meta name="description" content="Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam di Maahad Tahfiz Alhashimi." />
+  <title>Maahad Tahfiz Al-Hashimi | معهد تحفيظ الهاشمي — The House of Quranic Knowledge</title>
+  <meta name="description" content="Menelusuri perjalanan ilmu, hafazan, pembentukan sahsiah dan pendidikan Islam di Maahad Tahfiz Al-Hashimi." />
 
   <!-- Google Fonts: Playfair Display (Editorial), Plus Jakarta Sans (Malay/UI), Amiri (Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -277,7 +277,7 @@
       معهد تحفيظ الهاشمي
     </p>
     <h1 class="font-serif text-xl sm:text-2xl tracking-[0.22em] text-warmIvory uppercase text-center px-4">
-      MAAHAD TAHFIZ ALHASHIMI
+      MAAHAD TAHFIZ AL-HASHIMI
     </h1>
     <p class="text-xs uppercase tracking-[0.28em] text-warmIvory/60 mt-2 mb-8">
       The House of Quranic Knowledge
@@ -298,7 +298,7 @@
   <!-- ===================================================================== -->
   <!-- 2. PERSISTENT 3D WEBGL CANVAS + PROJECTED 3D HOTSPOTS OVERLAY         -->
   <!-- ===================================================================== -->
-  <div id="webgl-container" aria-label="Persekitaran Maya 3D Maahad Tahfiz Alhashimi"></div>
+  <div id="webgl-container" aria-label="Persekitaran Maya 3D Maahad Tahfiz Al-Hashimi"></div>
 
   <!-- Graceful 2D Architectural Fallback Banner (Only shown if WebGL fails) -->
   <div id="webgl-fallback-banner" class="hidden fixed inset-0 z-0 bg-gradient-to-b from-emeraldDeep via-emeraldDark to-midnightNavy islamic-lattice-bg pointer-events-none">
@@ -331,7 +331,7 @@
           </div>
           <div class="leading-tight">
             <span class="block font-serif text-sm sm:text-base font-semibold tracking-wider text-warmIvory">
-              ALHASHIMI
+              AL-HASHIMI
             </span>
             <span lang="ar" dir="rtl" class="block font-arabic text-xs text-royalGold">
               معهد تحفيظ الهاشمي
@@ -400,6 +400,12 @@
   <!-- ===================================================================== -->
   <!-- 4. FLOATING 3D ENVIRONMENT CONTROLS DOCK (Bottom Center/Right)        -->
   <!-- ===================================================================== -->
+  <!-- Pemain soundtrack -->
+  <div id="soundtrack-box" class="hidden fixed z-40 right-4 bottom-20 editorial-glass rounded-2xl p-2">
+    <div class="w-[220px] h-[200px] rounded-xl overflow-hidden"><div id="soundtrack-player"></div></div>
+    <p class="text-[11px] text-center text-warmIvory/80 pt-1.5">Islamic Aesthetic (Music) oleh Eko Ardian</p>
+  </div>
+
   <div id="controls-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 editorial-glass px-3 py-2 rounded-full border border-royalGold/40 shadow-2xl max-w-[95vw]">
     <!-- Current Scene Indicator -->
     <div class="hidden md:flex items-center gap-2 px-3 py-1 border-r border-royalGold/25 text-xs">
@@ -435,7 +441,7 @@
     </button>
 
     <!-- Ambient Web Audio Toggle -->
-    <button id="toggle-audio-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Bunyi Suasana Persekitaran">
+    <button id="toggle-audio-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium text-warmIvory hover:bg-royalGold/20 hover:text-royalGold transition-colors cursor-pointer" title="Main / Henti Soundtrack" aria-label="Main atau henti soundtrack">
       <svg id="icon-audio-off" class="w-4 h-4 text-warmIvory/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
         <path d="M11 5L6 9H2v6h4l5 4V5z" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
       </svg>
@@ -460,7 +466,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-royalGold/30">
         <div>
           <span class="text-xs uppercase tracking-[0.25em] text-royalGold">Direktori Maklumat Pantas</span>
-          <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory mt-1">Maahad Tahfiz Alhashimi</h2>
+          <h2 class="font-serif text-3xl sm:text-4xl text-warmIvory mt-1">Maahad Tahfiz Al-Hashimi</h2>
           <p lang="ar" dir="rtl" class="font-arabic text-2xl text-royalGold mt-1">معهد تحفيظ الهاشمي</p>
         </div>
         <button type="button" onclick="setNavigationMode('immersive')" class="btn-gold px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer self-start">
@@ -490,7 +496,7 @@
           </p>
 
           <h1 class="font-serif text-2xl sm:text-[2.1rem] font-semibold text-warmIvory leading-tight mt-1">
-            Maahad Tahfiz Alhashimi
+            Maahad Tahfiz Al-Hashimi
           </h1>
 
           <div class="gold-rule my-4"></div>
@@ -698,7 +704,7 @@
               Mulakan Perjalanan Ilmu Bersama Kami
             </h2>
             <p class="text-sm sm:text-base text-warmIvory/85 leading-relaxed mb-6" data-i18n="s6_subtitle">
-              Kenali Maahad Tahfiz Alhashimi dan terokai peluang pendidikan untuk anak anda.
+              Kenali Maahad Tahfiz Al-Hashimi dan terokai peluang pendidikan untuk anak anda.
             </p>
             <div class="flex flex-wrap gap-3">
               <a href="#admissions-tabs-anchor" class="btn-gold px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.18em]">
@@ -818,7 +824,7 @@
             <!-- Brand & Arabic Motto -->
             <div class="md:col-span-5">
               <p lang="ar" dir="rtl" class="font-arabic text-3xl text-royalGold mb-1">معهد تحفيظ الهاشمي</p>
-              <h3 class="font-serif text-2xl text-warmIvory tracking-wide">MAAHAD TAHFIZ ALHASHIMI</h3>
+              <h3 class="font-serif text-2xl text-warmIvory tracking-wide">MAAHAD TAHFIZ AL-HASHIMI</h3>
               <p class="font-serif italic text-goldLight text-base mt-3">"Ilmu. Hafazan. Akhlak."</p>
               <p class="text-xs text-warmIvory/70 mt-3 leading-relaxed max-w-sm">
                 Institusi pendidikan al-Quran dan pembentukan sahsiah. Segala maklumat terperinci tertakluk kepada pengesahan rasmi pihak pentadbiran maahad.
@@ -851,7 +857,7 @@
           </div>
 
           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-warmIvory/65">
-            <p>&copy; <span id="copyright-year"></span> Maahad Tahfiz Alhashimi. Hak Cipta Terpelihara.</p>
+            <p>&copy; <span id="copyright-year"></span> Maahad Tahfiz Al-Hashimi. Hak Cipta Terpelihara.</p>
             <div class="flex items-center gap-4">
               <button type="button" onclick="openPrivacyModal()" class="hover:text-royalGold underline decoration-royalGold/40 cursor-pointer">Notis Privasi</button>
               <span>|</span>
@@ -884,7 +890,7 @@
           <circle cx="32" cy="15" r="2.5" fill="currentColor" />
         </svg>
         <p class="text-xs uppercase tracking-[0.2em] text-royalGold font-semibold">[Masukkan gambar sebenar]</p>
-        <p class="text-[11px] text-warmIvory/65 mt-1">Slot Galeri Foto Rasmi Maahad Tahfiz Alhashimi</p>
+        <p class="text-[11px] text-warmIvory/65 mt-1">Slot Galeri Foto Rasmi Maahad Tahfiz Al-Hashimi</p>
       </div>
       <div id="modal-body" class="text-sm text-warmIvory/90 leading-relaxed space-y-3"></div>
     </div>
@@ -902,7 +908,7 @@
      * =========================================================================
      */
     const SCHOOL_CONFIG = {
-      name: "MAAHAD TAHFIZ ALHASHIMI",
+      name: "MAAHAD TAHFIZ AL-HASHIMI",
       arabicName: "معهد تحفيظ الهاشمي", // Tertakluk kepada pengesahan rasmi pihak maahad
       englishConcept: "THE HOUSE OF QURANIC KNOWLEDGE",
       tagline: "Membina Generasi al-Quran, Membentuk Insan Berilmu.",
@@ -913,7 +919,7 @@
         phone: "[Masukkan nombor telefon rasmi]",
         email: "[Masukkan alamat e-mel rasmi]",
         whatsappNumber: "", // Contoh format apabila dikonfigurasi: "60123456789"
-        whatsappDefaultText: "Assalamualaikum Maahad Tahfiz Alhashimi, saya ingin bertanya mengenai maklumat kemasukan pelajar.",
+        whatsappDefaultText: "Assalamualaikum Maahad Tahfiz Al-Hashimi, saya ingin bertanya mengenai maklumat kemasukan pelajar.",
         socials: {
           facebook: "",
           instagram: "",
@@ -931,7 +937,7 @@
           cameraTarget: { x: -2.0, y: 2.4, z: -20 },
           content: [
             "[Masukkan sejarah sebenar maahad — latar belakang penubuhan, pengasas serta perkembangan institusi secara rasmi.]",
-            "Ruang ini disediakan khas untuk mendokumentasikan perjalanan penubuhan Maahad Tahfiz Alhashimi sebagai pusat pengajian al-Quran dan pembentukan akhlak."
+            "Ruang ini disediakan khas untuk mendokumentasikan perjalanan penubuhan Maahad Tahfiz Al-Hashimi sebagai pusat pengajian al-Quran dan pembentukan akhlak."
           ]
         },
         {
@@ -942,7 +948,7 @@
           pos3D: { x: 0, y: 3.1, z: -34 },
           cameraTarget: { x: 0, y: 2.8, z: -26 },
           content: [
-            "<strong>Visi:</strong> [Masukkan penyataan visi rasmi Maahad Tahfiz Alhashimi.]",
+            "<strong>Visi:</strong> [Masukkan penyataan visi rasmi Maahad Tahfiz Al-Hashimi.]",
             "<strong>Misi:</strong> [Masukkan penyataan misi rasmi — meliputi kecemerlangan hafazan al-Quran, penguasaan ilmu Islam, pembangunan akademik dan pembentukan sahsiah mulia.]"
           ]
         },
@@ -1063,7 +1069,7 @@
           title: "Bilik Darjah",
           tag: "Visualisasi Konsep",
           short: "Ruang pembelajaran kondusif untuk kelas pengajian dan akademik.",
-          details: "[Masukkan gambar sebenar dan keterangan kapasiti serta kemudahan bilik darjah Maahad Tahfiz Alhashimi.]"
+          details: "[Masukkan gambar sebenar dan keterangan kapasiti serta kemudahan bilik darjah Maahad Tahfiz Al-Hashimi.]"
         },
         {
           id: "asrama",
@@ -1126,7 +1132,7 @@
           category: "Program Maahad",
           date: "[Tarikh Rasmi]",
           title: "Program Ihyā’ & Majlis Ilmu",
-          summary: "[Masukkan maklumat program rasmi tahunan atau bulanan yang dianjurkan oleh Maahad Tahfiz Alhashimi.]"
+          summary: "[Masukkan maklumat program rasmi tahunan atau bulanan yang dianjurkan oleh Maahad Tahfiz Al-Hashimi.]"
         },
         {
           category: "Aktiviti Semasa",
@@ -1211,7 +1217,7 @@
         s4_title: "Kehidupan Maahad & Prasarana",
         s5_title: "Pencapaian, Aktiviti & Pengumuman",
         s6_title: "Mulakan Perjalanan Ilmu Bersama Kami",
-        s6_subtitle: "Kenali Maahad Tahfiz Alhashimi dan terokai peluang pendidikan untuk anak anda."
+        s6_subtitle: "Kenali Maahad Tahfiz Al-Hashimi dan terokai peluang pendidikan untuk anak anda."
       },
       en: {
         nav_home: "HOME",
@@ -1236,7 +1242,7 @@
         s4_title: "Campus Life & Facilities",
         s5_title: "Achievements, Activities & Announcements",
         s6_title: "Begin Your Journey of Knowledge With Us",
-        s6_subtitle: "Discover Maahad Tahfiz Alhashimi and explore educational opportunities for your child."
+        s6_subtitle: "Discover Maahad Tahfiz Al-Hashimi and explore educational opportunities for your child."
       },
       ar: {
         nav_home: "الرئيسية",
@@ -1564,7 +1570,7 @@
       document.getElementById('modal-title').textContent = "Notis Privasi & Perlindungan Data";
       document.getElementById('modal-visual-box').classList.add('hidden');
       document.getElementById('modal-body').innerHTML = `
-        <p>Maahad Tahfiz Alhashimi menghormati privasi setiap pengunjung, ibu bapa dan penjaga.</p>
+        <p>Maahad Tahfiz Al-Hashimi menghormati privasi setiap pengunjung, ibu bapa dan penjaga.</p>
         <p>Sebarang maklumat peribadi yang dikemukakan melalui saluran pertanyaan rasmi kelak hanya akan digunakan bagi tujuan penyelarasan maklumat kemasukan dan komunikasi pentadbiran maahad.</p>
         <p class="text-xs text-royalGold">Pada masa ini, borang pertanyaan di laman ini beroperasi dalam Mod Demonstrasi dan tidak menghantar atau menyimpan data ke mana-mana pelayan luaran.</p>
       `;
@@ -1713,57 +1719,59 @@
 
     /**
      * =========================================================================
-     * AMBIENT PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL AUDIO DEPENDENCIES)
+     * SOUNDTRACK (PEMAIN RASMI YOUTUBE)
      * =========================================================================
      */
-    let audioCtx = null;
+    const SOUNDTRACK_ID = 'mID47ZNly7Q';
+    let soundtrackPlayer = null;
     let isAudioPlaying = false;
-    let masterGain = null;
+
+    function createSoundtrackPlayer() {
+      soundtrackPlayer = new YT.Player('soundtrack-player', {
+        width: 220,
+        height: 200,
+        videoId: SOUNDTRACK_ID,
+        playerVars: { autoplay: 1, loop: 1, playlist: SOUNDTRACK_ID, playsinline: 1, rel: 0 },
+        events: {
+          onReady: e => { if (isAudioPlaying) e.target.playVideo(); },
+          onStateChange: e => {
+            if (e.data === YT.PlayerState.PLAYING) setAudioIcon(true);
+            if (e.data === YT.PlayerState.PAUSED) setAudioIcon(false);
+          }
+        }
+      });
+    }
+
+    function setAudioIcon(on) {
+      isAudioPlaying = on;
+      document.getElementById('icon-audio-on').classList.toggle('hidden', !on);
+      document.getElementById('icon-audio-off').classList.toggle('hidden', on);
+    }
 
     function toggleAmbientAudio() {
-      const iconOff = document.getElementById('icon-audio-off');
-      const iconOn = document.getElementById('icon-audio-on');
+      const box = document.getElementById('soundtrack-box');
+      setAudioIcon(!isAudioPlaying);
+      box.classList.toggle('hidden', !isAudioPlaying);
 
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        masterGain.connect(audioCtx.destination);
-
-        // Warm, serene harmonic chord (D major / Hijaz-inspired peaceful fifths)
-        const freqs = [146.83, 220.00, 293.66, 369.99]; // D3, A3, D4, F#4
-        freqs.forEach((f, i) => {
-          const osc = audioCtx.createOscillator();
-          const oscGain = audioCtx.createGain();
-          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-          oscGain.gain.setValueAtTime(0.035 / (i + 1), audioCtx.currentTime);
-          osc.connect(oscGain);
-          oscGain.connect(masterGain);
-          osc.start();
-        });
+      if (!isAudioPlaying) {
+        if (soundtrackPlayer && soundtrackPlayer.pauseVideo) soundtrackPlayer.pauseVideo();
+        return;
       }
-
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
-      isAudioPlaying = !isAudioPlaying;
-      if (isAudioPlaying) {
-        masterGain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 1.2);
-        iconOff.classList.add('hidden');
-        iconOn.classList.remove('hidden');
-      } else {
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-        iconOn.classList.add('hidden');
-        iconOff.classList.remove('hidden');
+      if (soundtrackPlayer) {
+        if (soundtrackPlayer.playVideo) soundtrackPlayer.playVideo();
+      } else if (window.YT && window.YT.Player) {
+        createSoundtrackPlayer();
+      } else if (!document.getElementById('yt-api')) {
+        window.onYouTubeIframeAPIReady = createSoundtrackPlayer;
+        const tag = document.createElement('script');
+        tag.id = 'yt-api';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.onerror = () => { tag.remove(); box.classList.add('hidden'); setAudioIcon(false); };
+        document.head.appendChild(tag);
       }
     }
 
     document.getElementById('toggle-audio-btn').addEventListener('click', toggleAmbientAudio);
-
     /**
      * =========================================================================
      * FULLSCREEN TOGGLE
